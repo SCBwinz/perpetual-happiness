@@ -1,0 +1,20 @@
+# Channel settings for the Perpetual Happiness pipeline. Copy into the channel's repo as channel.yml.
+brand_name: Perpetual Happiness
+youtube_handle: perpetualhappiness888   # confirm which Google account owns it
+instagram_handle: ""                    # fill in once your father creates the account
+language: English, with Hindi words where natural
+audience: Indian adults 25 to 45 curious about inner wellbeing
+angle: >
+  One practice from Indian traditions, in line with Jain philosophy (for example
+  kayotsarga, samayik, mindful breathing, gratitude, fasting, mantra), paired with
+  one published study about it.
+formats:
+  daily_reel: 30 to 45 seconds, one practice and one cited study
+  weekly_explainer: 3 to 5 minutes, your father's own voice or face when possible
+schedule:
+  daily_reel: "07:00"     # India time
+rules:
+  - No cure or treatment claims, and never suggest replacing a doctor or medicine.
+  - Name the study (authors, journal, year) in the caption.
+  - Add a safety line for breathwork and fasting.
+  - Label AI-generated voice or visuals (Instagram AI label, YouTube synthetic media box).
