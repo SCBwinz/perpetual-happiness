@@ -237,15 +237,14 @@ def script(history):
             try:
                 d = draft(entry, notes)
             except DraftError as e:
-                print(f'Draft {attempt} could not be used: {one_line(e, 120)}')
+                print(f'::warning::{entry["practice"][:40]} draft {attempt} could not be used: {one_line(e, 160)}')
                 continue
             passed, issues = verdict(entry, d)
             if passed:
                 print(f'Independent check passed on draft {attempt}.')
                 for s in d['scenes']: print('  ', one_line(s['narration'], 260))
                 return finish(d, entry)
-            print(f'Independent check rejected draft {attempt}:')
-            for x in issues or ['no reason given']: print('  -', x)
+            for x in issues or ['no reason given']: print(f'::warning::{entry["practice"][:40]} draft {attempt} rejected: {one_line(x, 280)}')
             notes = issues or notes
     raise RuntimeError('No script passed the check; nothing was made.')
 
