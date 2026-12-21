@@ -1,0 +1,46 @@
+name: Publish reviewed Reel
+
+on:
+  workflow_dispatch:
+    inputs:
+      run_id:
+        description: The run ID of the Make Reel run you watched and approved (shown in its summary)
+        required: true
+        type: string
+      approved:
+        description: I watched this Reel and approve posting it
+        required: true
+        type: boolean
+        default: false
+
+concurrency:
+  group: perpetual-happiness-reel
+  cancel-in-progress: false
+
+jobs:
+  check:
+    if: ${{ inputs.approved && vars.ENABLE_PUBLISH == 'true' && github.ref_name == github.event.repository.default_branch }}
+    runs-on: ubuntu-latest
+    permissions:
+      actions: read
+    steps:
+      - name: Check the run is a successful Make Reel run from this repo
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RUN_ID: ${{ inputs.run_id }}
+          BRANCH: ${{ github.event.repository.default_branch }}
+        run: |
+          [[ "$RUN_ID" =~ ^[0-9]+$ ]] || { echo "::error::Enter the numeric run ID."; exit 1; }
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/$RUN_ID" |
+            jq -e --arg branch "$BRANCH" --arg repo "$GITHUB_REPOSITORY" '.path == ".github/workflows/make-reel.yml" and .head_branch == $branch and .head_repository.full_name == $repo and .conclusion == "success"' >/dev/null ||
+            { echo "::error::That run is not a successful Make Reel run on $BRANCH."; exit 1; }
+
+  publish:
+    needs: check
+    uses: ./.github/workflows/publish-steps.yml
+    with:
+      run_id: ${{ inputs.run_id }}
+    secrets: inherit
+    permissions:
+      contents: write
+      actions: read

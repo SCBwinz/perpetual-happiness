@@ -1,0 +1,56 @@
+name: Publish steps
+
+on:
+  workflow_call:
+    inputs:
+      run_id:
+        type: string
+        required: true
+
+jobs:
+  post:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    permissions:
+      contents: write
+      actions: read
+    env:
+      ENABLE_PUBLISH: ${{ vars.ENABLE_PUBLISH }}
+      ENABLE_YOUTUBE: ${{ vars.ENABLE_YOUTUBE }}
+      YT_PRIVACY: ${{ vars.YT_PRIVACY || 'private' }}
+      IG_API_VERSION: ${{ vars.IG_API_VERSION || 'v27.0' }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -r requirements.txt
+      - uses: actions/download-artifact@v4
+        with:
+          name: reel
+          path: output
+          run-id: ${{ inputs.run_id }}
+          github-token: ${{ github.token }}
+      - run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+      - name: Post to Instagram
+        id: instagram
+        env:
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+          IG_USER_ID: ${{ secrets.IG_USER_ID }}
+          CLOUDINARY_CLOUD_NAME: ${{ secrets.CLOUDINARY_CLOUD_NAME }}
+          CLOUDINARY_API_KEY: ${{ secrets.CLOUDINARY_API_KEY }}
+          CLOUDINARY_API_SECRET: ${{ secrets.CLOUDINARY_API_SECRET }}
+        run: python ph.py publish-instagram
+      - name: Post to YouTube
+        if: ${{ !cancelled() && vars.ENABLE_YOUTUBE == 'true' && (steps.instagram.outcome == 'success' || steps.instagram.outcome == 'failure') }}
+        env:
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+        run: |
+          git pull --ff-only
+          python ph.py publish-youtube

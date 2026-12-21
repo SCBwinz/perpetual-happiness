@@ -26,6 +26,9 @@ Add these in the repo: Settings > Secrets and variables > Actions. Or run `bash 
 | AMAZON_TAG | yourtag-21 | Shop intel only |
 | ENABLE_PUBLISH | true | Set only after reviewing previews |
 | ENABLE_YOUTUBE | true | Set only once the YouTube secrets pass the check |
+| ENABLE_SCHEDULE | true | Makes a preview every morning at 6 AM India time |
+| AUTO_PUBLISH | true | With ENABLE_SCHEDULE, posts the morning preview without review (after a month of reviews) |
+| TTS_VOICE | Sulafat | Optional: Gemini voice name |
 
 ## Android app repo (later)
 

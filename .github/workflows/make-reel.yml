@@ -1,0 +1,71 @@
+name: Make Reel
+
+on:
+  workflow_dispatch:
+    inputs:
+      practice:
+        description: Optional - make this practice from practices.json next (part of its name is enough)
+        type: string
+        default: ''
+      auto_publish:
+        description: Post it straight away (only works once ENABLE_PUBLISH is true)
+        type: boolean
+        default: false
+  schedule:
+    - cron: '30 0 * * *'   # 06:00 India time; runs only when the variable ENABLE_SCHEDULE is true
+
+permissions:
+  contents: read
+
+concurrency:
+  group: perpetual-happiness-reel
+  cancel-in-progress: false
+
+jobs:
+  preview:
+    if: ${{ github.event_name == 'workflow_dispatch' || vars.ENABLE_SCHEDULE == 'true' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    env:
+      GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+      BRAND_NAME: ${{ vars.BRAND_NAME || 'Perpetual Happiness' }}
+      PRACTICE: ${{ inputs.practice }}
+      GEMINI_MODEL: ${{ vars.GEMINI_MODEL || 'gemini-3.6-flash' }}
+      GEMINI_BACKUP_MODEL: ${{ vars.GEMINI_BACKUP_MODEL || 'gemini-3.5-flash-lite' }}
+      TTS_MODEL: ${{ vars.TTS_MODEL || 'gemini-3.8-flash-tts' }}
+      TTS_VOICE: ${{ vars.TTS_VOICE || 'Sulafat' }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          sudo apt-get update -o Acquire::Retries=3 >/dev/null && sudo apt-get install -y -o Acquire::Retries=3 ffmpeg >/dev/null || command -v ffmpeg
+          pip install -r requirements.txt
+          pip install pocketsphinx==5.0.4 || echo "::warning::PocketSphinx was not installed; caption timing will be estimated."
+      - name: Write, check, voice and draw the Reel
+        run: python ph.py preview
+      - name: Show the caption
+        run: |
+          { echo '### Caption'; echo; echo '```'; cat output/caption.txt; echo '```'; echo;
+            echo "Download the **reel** artifact below to watch it. To post it, run **Publish reviewed Reel** with run ID ${{ github.run_id }}."; } >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: reel
+          path: |
+            output/reel.mp4
+            output/cover.jpg
+            output/script.json
+            output/caption.txt
+          retention-days: 14
+
+  publish:
+    needs: preview
+    if: ${{ vars.ENABLE_PUBLISH == 'true' && (inputs.auto_publish == true || (github.event_name == 'schedule' && vars.AUTO_PUBLISH == 'true')) }}
+    uses: ./.github/workflows/publish-steps.yml
+    with:
+      run_id: ${{ github.run_id }}
+    secrets: inherit
+    permissions:
+      contents: write
+      actions: read

@@ -1,0 +1,54 @@
+[
+  {
+    "practice": "Cyclic sighing",
+    "tradition": "Jain kayotsarga means letting go of the body: standing or sitting still and releasing tension. A slow, long out-breath is a simple way to begin that letting go.",
+    "how_to": "Breathe in through the nose, take a second short sip of air to fill the lungs, then breathe out slowly and fully through the mouth. Repeat for five minutes.",
+    "study": {
+      "citation": "Balban MY, ..., Huberman AD. Brief structured respiration practices enhance mood and reduce physiological arousal. Cell Reports Medicine, 2023.",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9873947",
+      "design": "108 adults were randomised to five minutes a day for one month of either one of three breathing practices or mindfulness meditation.",
+      "findings": "Breathwork, especially the exhale-focused cyclic sighing, produced a greater improvement in mood than mindfulness meditation, and a greater fall in breathing rate.",
+      "limits": "Small groups, only four weeks, and no follow-up afterwards."
+    },
+    "safety": "Stop if you feel dizzy. If you have a heart or lung condition, ask your doctor before breathing exercises."
+  },
+  {
+    "practice": "Counting blessings",
+    "tradition": "Indian traditions teach contentment, santosh: noticing what we already have. Writing down a few good things each week turns that into a habit.",
+    "how_to": "Once a week, write up to five things from the past week that you are grateful for, big or small.",
+    "study": {
+      "citation": "Emmons RA, McCullough ME. Counting blessings versus burdens. Journal of Personality and Social Psychology, 2003, 84(2), 377-389.",
+      "url": "https://greatergood.berkeley.edu/pdfs/GratitudePDFs/6Emmons-BlessingsBurdens.pdf",
+      "design": "In the first study, 192 university students were randomly asked each week, for nine weeks, to list things they were grateful for, daily hassles, or ordinary events.",
+      "findings": "The gratitude group rated their lives as a whole more favourably, felt more optimistic about the coming week and reported fewer physical symptoms than the other two groups. They also exercised about one and a half hours more a week than the hassles group.",
+      "limits": "In that study, overall positive and negative mood did not differ between groups, and the participants were students in one university course."
+    },
+    "safety": ""
+  },
+  {
+    "practice": "Maitri bhavana, friendliness to all beings",
+    "tradition": "In Jain prayer, 'Mitti me savva bhuesu' means 'I have friendship with all living beings'. Wishing others well, one person at a time, is how that friendliness is practised.",
+    "how_to": "Sit quietly. Wish yourself well, then someone you love, then someone neutral, then someone difficult: may you be happy, may you be at peace.",
+    "study": {
+      "citation": "Fredrickson BL, Cohn MA, Coffey KA, Pek J, Finkel SM. Open hearts build lives. Journal of Personality and Social Psychology, 2008, 95(5), 1045-1062.",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3156028/",
+      "design": "139 working adults were randomly assigned to a seven-week loving-kindness meditation workshop, with daily practice at home, or to a waiting list.",
+      "findings": "Loving-kindness meditation raised people's daily positive emotions over time. Those emotions went with gains in mindfulness, purpose in life and social support, which in turn predicted higher life satisfaction and fewer depressive symptoms.",
+      "limits": "The comparison group was a waiting list that did no other activity."
+    },
+    "safety": ""
+  },
+  {
+    "practice": "The awe walk",
+    "tradition": "Jain teaching asks us to walk with full attention, irya samiti, watching the path and the life around us. Walking slowly and noticing what is vast or new brings the same attention to a daily walk.",
+    "how_to": "Take a 15-minute walk outdoors once a week. Look for something vast or new, like the sky, old trees or a place you have not been, and let yourself wonder at it.",
+    "study": {
+      "citation": "Sturm VE, ..., Keltner D. Big smile, small self: awe walks promote prosocial positive emotions in older adults. Emotion, 2020.",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8034841",
+      "design": "60 adults aged 60 to 90 took a 15-minute outdoor walk each week for eight weeks; half were told how to look for awe on their walks.",
+      "findings": "The awe walk group felt more joy and warm, other-centred emotions during their walks, smiled more over time, and in daily life showed greater increases in those emotions and greater falls in distress.",
+      "limits": "Anxiety, depression and life satisfaction did not change in either group, and the group was small."
+    },
+    "safety": "Walk where it is safe, and go with someone if your balance is not steady."
+  }
+]
