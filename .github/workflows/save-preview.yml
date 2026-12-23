@@ -1,0 +1,65 @@
+name: Save preview to the previews branch
+
+# Copies a Make Reel run's video, cover and caption to the "previews" branch, so a draft can be watched
+# or downloaded without opening the Actions page. Drafts never go on main.
+on:
+  workflow_dispatch:
+    inputs:
+      run_id:
+        description: The Make Reel run ID whose Reel to save
+        required: true
+        type: string
+  workflow_call:
+    inputs:
+      run_id:
+        type: string
+        required: true
+
+permissions:
+  contents: write
+  actions: read
+
+concurrency:
+  group: save-preview
+  cancel-in-progress: false
+
+jobs:
+  save:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Check the run ID
+        env:
+          RUN_ID: ${{ inputs.run_id }}
+        run: '[[ "$RUN_ID" =~ ^[0-9]+$ ]] || { echo "::error::Enter the numeric run ID."; exit 1; }'
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/download-artifact@v4
+        with:
+          name: reel
+          path: ${{ runner.temp }}/reel
+          run-id: ${{ inputs.run_id }}
+          github-token: ${{ github.token }}
+      - name: Commit the preview to the previews branch
+        env:
+          RUN_ID: ${{ inputs.run_id }}
+          SRC: ${{ runner.temp }}/reel
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if git ls-remote --exit-code --heads origin previews >/dev/null; then
+            git fetch origin previews && git checkout -q -B previews origin/previews
+          else
+            git checkout -q --orphan previews && git rm -rq --cached . && git clean -fdxq
+          fi
+          dir="previews/$RUN_ID"
+          rm -rf "$dir" && mkdir -p "$dir"
+          for f in reel.mp4 cover.jpg caption.txt script.json; do [[ -f "$SRC/$f" ]] && cp "$SRC/$f" "$dir/"; done
+          # Keep the ten newest previews.
+          ls -1d previews/*/ 2>/dev/null | sort -t/ -k2 -n | head -n -10 | xargs -r rm -rf
+          printf '# Draft Reels\n\nEach folder is one Make Reel run, named by its run ID. Watch reel.mp4, read caption.txt, and post an approved one with **Publish reviewed Reel** and that run ID.\n' > README.md
+          git add -A previews README.md
+          git commit -qm "Preview from Make Reel run $RUN_ID" || { echo "Nothing new to save."; exit 0; }
+          git push -q origin previews
+          echo "::notice::Saved to the previews branch: $dir/reel.mp4"

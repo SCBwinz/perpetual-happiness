@@ -48,7 +48,7 @@ jobs:
       - name: Show the caption
         run: |
           { echo '### Caption'; echo; echo '```'; cat output/caption.txt; echo '```'; echo;
-            echo "Download the **reel** artifact below to watch it. To post it, run **Publish reviewed Reel** with run ID ${{ github.run_id }}."; } >> "$GITHUB_STEP_SUMMARY"
+            echo "Watch it in the **previews** branch, folder previews/${{ github.run_id }}, or download the **reel** artifact below. To post it, run **Publish reviewed Reel** with run ID ${{ github.run_id }}."; } >> "$GITHUB_STEP_SUMMARY"
       - uses: actions/upload-artifact@v4
         with:
           name: reel
@@ -58,6 +58,15 @@ jobs:
             output/script.json
             output/caption.txt
           retention-days: 14
+
+  save:
+    needs: preview
+    uses: ./.github/workflows/save-preview.yml
+    with:
+      run_id: ${{ github.run_id }}
+    permissions:
+      contents: write
+      actions: read
 
   publish:
     needs: preview
