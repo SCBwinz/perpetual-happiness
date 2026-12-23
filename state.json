@@ -1,6 +1,18 @@
 {
   "published": [],
-  "pending": null,
+  "pending": {
+    "container": "18101558525181494",
+    "record": {
+      "video_sha256": "fa27bb27fb0de17a8eea27afcfb7f0ce8b8d1545cf33c6b188ff4bfbf3d89599",
+      "date": "2026-12-24",
+      "kind": "practice",
+      "practice": "Cyclic sighing",
+      "topic": "Cyclic sighing",
+      "term": "Cyclic sighing"
+    },
+    "cloud_id": "perpetual-happiness/2026-12-24-1798052089",
+    "cover_id": "perpetual-happiness/2026-12-24-1798052089-cover"
+  },
   "youtube": [],
   "youtube_pending": null
 }
