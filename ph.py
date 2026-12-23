@@ -161,6 +161,8 @@ Write five scenes:
 4. What the study did and found, with its size and length, and one honest limit from the entry. Name the journal and year once.
 5. A gentle close that invites them to try it today. If the entry has a safety line, say it here in a few words.
 
+Each heading is a short phrase about this practice that a viewer would want to read, never a label such as "Tradition", "How to do it", "The study" or "Gentle close". Each on-screen body line adds to the narration instead of repeating it word for word.
+
 Rules: use only facts in the ENTRY; add no other numbers, studies, health effects or promises. Never say the practice cures, treats or prevents any illness, or that it can replace a doctor or medicine. Say "a study found", never "science proves". Speak like a warm, calm teacher talking to one person: short sentences, contractions, no lists, no jargon, no hype words, no emojis. Never ask viewers to like, comment, share, save or follow. {LENGTHS}
 
 Return JSON: {{"caption_hook": "the first caption line, under 100 characters, naming the practice", "caption": "two or three sentences: the practice, how to do it and what the study found, with no hashtags or links", "hashtags": ["two or three specific hashtags, such as #Gratitude"], "scenes": [{{"heading": "under 40 characters", "body": "one short on-screen line under 90 characters", "narration": "what is said"}}, ... five scenes]}}
