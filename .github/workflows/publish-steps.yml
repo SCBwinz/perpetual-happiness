@@ -6,6 +6,10 @@ on:
       run_id:
         type: string
         required: true
+      hashtags:
+        type: string
+        required: false
+        default: ''
 
 jobs:
   post:
@@ -19,6 +23,7 @@ jobs:
       ENABLE_YOUTUBE: ${{ vars.ENABLE_YOUTUBE }}
       YT_PRIVACY: ${{ vars.YT_PRIVACY || 'private' }}
       IG_API_VERSION: ${{ vars.IG_API_VERSION || 'v27.0' }}
+      POST_HASHTAGS: ${{ inputs.hashtags }}
     steps:
       - uses: actions/checkout@v4
         with:

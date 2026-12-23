@@ -234,10 +234,19 @@ def draft(entry, notes=None):
     return d
 
 
+DEFAULT_HASHTAGS = '#peace #wisdom #happiness'
+TAGS_LINE = r'#[A-Za-z][A-Za-z0-9_]{1,29}(?: #[A-Za-z][A-Za-z0-9_]{1,29}){0,4}'
+
+
+def tag_line(value):
+    """A line of one to five hashtags, as the owner typed it, or None if it isn't one."""
+    line = ' '.join(str(value or '').split())
+    return line if re.fullmatch(TAGS_LINE, line) else None
+
+
 def hashtags(d):
-    tags = [t for t in (d.get('hashtags') or []) if isinstance(t, str) and re.fullmatch(r'#[A-Za-z][A-Za-z0-9]{1,29}', t)]
-    tags = [t for t in tags if t.lower() != SERIES_TAG.lower()][:3]
-    return ' '.join(tags + [SERIES_TAG])
+    # The owner's chosen hashtags (repository variable HASHTAGS), not the model's.
+    return tag_line(os.getenv('HASHTAGS')) or DEFAULT_HASHTAGS
 
 
 def finish(d, entry):
@@ -344,6 +353,14 @@ def reviewed():
     if d.get('caption') != (OUT / 'caption.txt').read_text() or d.get('kind') != 'practice' \
             or not any(p['practice'] == d.get('practice') for p in practices()):
         raise RuntimeError('Expected a reviewed Perpetual Happiness preview with a matching caption.')
+    given = os.getenv('POST_HASHTAGS', '').strip()
+    if given:
+        line = tag_line(given)
+        if not line: raise RuntimeError('The hashtags given for this post are not one to five plain hashtags.')
+        lines = d['caption'].rstrip().split('\n')
+        if not tag_line(lines[-1]): raise RuntimeError("The caption's last line is not a hashtag line, so it was left as it is.")
+        d['caption'] = '\n'.join(lines[:-1] + [line])
+        print('Hashtags for this post:', line)
     return d
 
 

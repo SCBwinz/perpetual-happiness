@@ -7,6 +7,11 @@ on:
         description: The run ID of the Make Reel run you watched and approved (shown in its summary)
         required: true
         type: string
+      hashtags:
+        description: Optional - replace the caption's hashtag line for this post, for example #peace #wisdom #happiness
+        required: false
+        type: string
+        default: ''
       approved:
         description: I watched this Reel and approve posting it
         required: true
@@ -40,6 +45,7 @@ jobs:
     uses: ./.github/workflows/publish-steps.yml
     with:
       run_id: ${{ inputs.run_id }}
+      hashtags: ${{ inputs.hashtags }}
     secrets: inherit
     permissions:
       contents: write
