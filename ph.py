@@ -283,7 +283,7 @@ def script(history):
 
 # ---------- Scripts written ahead (hand-checked), and the short breathe-along format ----------
 
-BREATH_ACTIONS = ('in', 'hold', 'out')
+BREATH_ACTIONS = ('in', 'sip', 'hold', 'out', 'hum', 'pause')
 
 
 def validate_short(d):
@@ -301,10 +301,11 @@ def validate_short(d):
         total += len(words)
         for b in s.get('breath', []):
             if b.get('action') not in BREATH_ACTIONS or not isinstance(b.get('seconds'), (int, float)) or not 1 <= b['seconds'] <= 10:
-                raise DraftError('A breath needs an action (in, hold or out) and 1 to 10 seconds')
-            after = [norm(w) for w in str(b.get('after', '')).split() if norm(w)]
+                raise DraftError('A beat needs an action (in, sip, hold, out, hum or pause) and 1 to 10 seconds')
+            marker = b.get('at') or b.get('after') or ''
+            after = [norm(w) for w in str(marker).split() if norm(w)]
             if not after or not any(words[i:i + len(after)] == after for i in range(len(words))):
-                raise DraftError(f'Breath marker "{b.get("after")}" is not in its scene narration')
+                raise DraftError(f'Beat marker "{marker}" is not in its scene narration')
     if not 20 <= total <= 80: raise DraftError(f'Total narration has {total} words')
 
 
@@ -326,53 +327,80 @@ def written_ahead(path):
     return finish(d, entry)
 
 
+def _phrase_at(words, scene, marker):
+    """Index of the first word of marker within a scene's narration, or None."""
+    mine = [k for k, w in enumerate(words) if w['scene'] == scene]
+    texts = [norm(words[k]['text']) for k in mine]
+    m = [norm(w) for w in str(marker).split() if norm(w)]
+    i = next((i for i in range(len(texts)) if m and texts[i:i + len(m)] == m), None)
+    return None if i is None else (mine, i, len(m))
+
+
 def insert_breaths(d, audio):
-    """Put the marked breathing pauses into the voice track, and note when each one is, for the circle."""
+    """Put the marked pauses into the voice track, and note when each one is, for the circle and the cue.
+
+    A beat with "at" starts as those words are spoken and lasts its seconds: the voice speaks over it, and the
+    next sentence waits until it ends. A beat with "after" starts once those words are spoken. Actions: in, sip
+    (a little more air on top), hold, out, hum (a slow out-breath with a soft low tone, never a read-out hum)
+    and pause (quiet time with no breathing cue)."""
     import wave
     from align import word_times
     import numpy as np
     events = [(i, b) for i, s in enumerate(d['scenes']) for b in s.get('breath', [])]
     if not events: return []
     words, how = word_times(audio, d['scenes'], duration(audio))
-    print('Breath markers timed by:', how)
+    print('Beats timed by:', how)
     with wave.open(str(audio)) as w:
         rate, width, chans = w.getframerate(), w.getsampwidth(), w.getnchannels()
-        pcm = np.frombuffer(w.readframes(w.getnframes()), dtype=np.int16)
-    # Quiet stretches in the voice, to cut in a pause between words rather than inside one.
-    out = subprocess.run(['ffmpeg', '-hide_banner', '-i', str(audio), '-af', 'silencedetect=noise=-38dB:d=0.12', '-f', 'null', '-'],
-                         capture_output=True, text=True).stderr
-    starts = [float(x) for x in re.findall(r'silence_start: ([0-9.]+)', out)]
-    ends = [float(x) for x in re.findall(r'silence_end: ([0-9.]+)', out)]
-    gaps = list(zip(starts, ends))
-    cuts = []
+        pcm = np.frombuffer(w.readframes(w.getnframes()), dtype=np.int16).astype(np.float32)
+    total = len(pcm) / rate
+    beats = []
     for scene, b in events:
-        after = [norm(w) for w in str(b['after']).split() if norm(w)]
-        mine = [k for k, w in enumerate(words) if w['scene'] == scene]
-        texts = [norm(words[k]['text']) for k in mine]
-        pos = next(i for i in range(len(texts)) if texts[i:i + len(after)] == after) + len(after) - 1
-        t = words[mine[pos]]['end']
-        near = [(a, e) for a, e in gaps if e >= t - 0.15 and a <= t + 0.6]
-        cut = (near[0][0] + min(near[0][1], near[0][0] + 0.25)) / 2 if near else t + 0.05
-        cuts.append((cut, b))
-    cuts.sort(key=lambda c: c[0])
-    pieces, timeline, last, shift = [], [], 0, 0.0
-    for cut, b in cuts:
+        mine, i, n = _phrase_at(words, scene, b.get('at') or b.get('after'))
+        if b.get('at'):
+            start = words[mine[i]]['start'] - 0.05
+            j = i + n - 1  # the sentence that the marker starts runs on to its full stop
+            while j < len(mine) - 1 and not re.search(r'[.!?…]["”’)]*$', words[mine[j]]['text']): j += 1
+        else:
+            j = i + n - 1
+            start = words[mine[j]]['end'] + 0.05
+        nxt = mine[j] + 1
+        beats.append({'start': start, 'seconds': float(b['seconds']), 'action': b['action'],
+                      'gap': (words[mine[j]]['end'], words[nxt]['start'] if nxt < len(words) else total)})
+    beats.sort(key=lambda x: x['start'])
+    # Walk through the voice, holding back the next sentence until each beat has run its full time.
+    inserts, timeline, shift = [], [], 0.0
+    for k, bt in enumerate(beats):
+        start = max(bt['start'] + shift, timeline[-1]['end'] if timeline else 0.0)
+        end = start + bt['seconds']
+        g0, g1 = bt['gap']
+        nxt_start = g1 + shift
+        need = max(0.0, end - nxt_start)
+        if need > 0:
+            cut = g0 + min(0.25, (g1 - g0) / 2)
+            inserts.append((cut, need)); shift += need
+        timeline.append({'start': round(start, 3), 'end': round(end, 3), 'action': bt['action'], 'seconds': bt['seconds']})
+    pieces, last = [], 0
+    for cut, need in sorted(inserts):
         k = int(cut * rate)
-        pieces.append(pcm[last:k]); last = k
-        start = cut + shift
-        pieces.append(np.zeros(int(b['seconds'] * rate), dtype=np.int16))
-        timeline.append({'start': round(start, 3), 'end': round(start + b['seconds'], 3), 'action': b['action'], 'seconds': b['seconds']})
-        shift += b['seconds']
+        pieces += [pcm[last:k], np.zeros(int(need * rate), dtype=np.float32)]; last = k
     pieces.append(pcm[last:])
-    # Keep the word timings found before the pauses went in, moved along by each pause, for the captions.
+    out = np.concatenate(pieces)
+    for t in timeline:
+        if t['action'] == 'hum':
+            # A soft low tone under the humming out-breath, fading in and out.
+            a, z = int(t['start'] * rate), min(len(out), int(t['end'] * rate))
+            x = np.arange(z - a) / rate
+            env = np.minimum(1, np.minimum(x / 0.6, (x[-1] - x) / 0.8 if len(x) else 1))
+            out[a:z] += 1400 * env * (np.sin(2 * np.pi * 130.8 * x) + 0.4 * np.sin(2 * np.pi * 261.6 * x))
     timed = []
     for w in words:
-        moved = sum(b['seconds'] for c, b in cuts if c <= w['start'])
+        moved = sum(n for c, n in inserts if c <= w['start'])
         timed.append({**w, 'start': round(w['start'] + moved, 3), 'end': round(w['end'] + moved, 3)})
-    d['_word_times'] = (timed, how + ', moved for the breathing pauses')
+    d['_word_times'] = (timed, how + ', moved for the beats')
     with wave.open(str(audio), 'wb') as w:
         w.setnchannels(chans); w.setsampwidth(width); w.setframerate(rate)
-        w.writeframes(np.concatenate(pieces).tobytes())
+        w.writeframes(np.clip(out, -32768, 32767).astype(np.int16).tobytes())
     return timeline
 
 

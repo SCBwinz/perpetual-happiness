@@ -1,0 +1,52 @@
+{
+ "practice": "Bhramari, the humming bee breath",
+ "format": "breathe",
+ "caption_hook": "One long humming breath. Try it with me.",
+ "caption": "This is Bhramari, the bee breath: breathe in through the nose, then hum all the way out. In a 2023 study of 23 people, a stress index read from the heartbeat was lowest while they hummed, lower than during exercise, emotional stress or sleep. It is a small study and it measured the moment of humming, not lasting change.",
+ "scenes": [
+  {
+   "heading": "Hum one long breath with me",
+   "body": "Bhramari, the bee breath",
+   "narration": "Hum one long breath with me."
+  },
+  {
+   "heading": "In through the nose, then hum",
+   "body": "Lips closed, a soft hum",
+   "narration": "Breathe in through the nose. Now hum, all the way out.",
+   "breath": [
+    {
+     "at": "Breathe in through the nose",
+     "action": "in",
+     "seconds": 3.5
+    },
+    {
+     "at": "Now hum all the way out",
+     "action": "hum",
+     "seconds": 6.5
+    }
+   ]
+  },
+  {
+   "heading": "Stress read lowest while they hummed",
+   "body": "23 people: lower than in exercise, emotional stress or sleep",
+   "narration": "Once more. In. And hum.",
+   "breath": [
+    {
+     "at": "In",
+     "action": "in",
+     "seconds": 3.5
+    },
+    {
+     "at": "And hum",
+     "action": "hum",
+     "seconds": 6.5
+    }
+   ]
+  },
+  {
+   "heading": "The third one is yours",
+   "body": "Small study, 2023. Stop if you feel dizzy.",
+   "narration": "That's Bhramari, the bee breath. The third one is yours."
+  }
+ ]
+}

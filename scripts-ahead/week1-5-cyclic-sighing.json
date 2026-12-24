@@ -1,0 +1,62 @@
+{
+ "practice": "Cyclic sighing",
+ "format": "breathe",
+ "caption_hook": "Feeling rushed? Two breaths in, one long breath out.",
+ "caption": "Breathe in through the nose, take a second short sip of air, then let a long breath out through the mouth. In a 2023 study of 108 adults, five minutes a day of breathing like this for a month lifted mood more than mindfulness meditation did. The study ran for only four weeks.",
+ "scenes": [
+  {
+   "heading": "Feeling rushed?",
+   "body": "Take this one breath with me",
+   "narration": "Feeling rushed? Take this one breath with me."
+  },
+  {
+   "heading": "In, a little more, then a long breath out",
+   "body": "In through the nose, out through the mouth",
+   "narration": "In through the nose. A little more on top. And a long breath out through the mouth.",
+   "breath": [
+    {
+     "at": "In through the nose",
+     "action": "in",
+     "seconds": 3
+    },
+    {
+     "at": "A little more on top",
+     "action": "sip",
+     "seconds": 1.5
+    },
+    {
+     "at": "And a long breath out",
+     "action": "out",
+     "seconds": 6
+    }
+   ]
+  },
+  {
+   "heading": "Once more, and let it go",
+   "body": "Stop if you feel dizzy",
+   "narration": "Once more. In. A little more. And let it all go.",
+   "breath": [
+    {
+     "at": "In",
+     "action": "in",
+     "seconds": 3
+    },
+    {
+     "at": "A little more",
+     "action": "sip",
+     "seconds": 1.5
+    },
+    {
+     "at": "And let it all go",
+     "action": "out",
+     "seconds": 6
+    }
+   ]
+  },
+  {
+   "heading": "Five minutes a day lifted mood",
+   "body": "108 adults, one month, 2023",
+   "narration": "Five minutes of this a day lifted people's mood in a month-long study."
+  }
+ ]
+}

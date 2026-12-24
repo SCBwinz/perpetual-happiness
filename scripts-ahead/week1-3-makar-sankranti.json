@@ -1,0 +1,42 @@
+{
+ "practice": "Speaking sweetly on Makar Sankranti",
+ "format": "short",
+ "caption_hook": "Tilgul ghya ani god god bola: try the second half.",
+ "caption": "\"Tilgul ghya ani god god bola\", people say in Maharashtra on Makar Sankranti: take this sweet and speak kindly. In five studies, people who paid a compliment underestimated how good it would make the other person feel. So today, tell one person something you truly admire in them.",
+ "scenes": [
+  {
+   "heading": "Tilgul ghya ani god god bola",
+   "body": "Take this sweet, and speak kindly",
+   "narration": "Tilgul ghya ani god god bola. Take this sweet, and speak kindly."
+  },
+  {
+   "heading": "Today, try the second half",
+   "body": "Think of one person",
+   "narration": "We remember the sweet. Today, try the second half. Think of one person.",
+   "breath": [
+    {
+     "at": "Think of one person",
+     "action": "pause",
+     "seconds": 5
+    }
+   ]
+  },
+  {
+   "heading": "What do you admire in them?",
+   "body": "Tell them today, in one sentence",
+   "narration": "What do you truly admire in them? Tell them today, in one sentence.",
+   "breath": [
+    {
+     "at": "Tell them today in one sentence",
+     "action": "pause",
+     "seconds": 5
+    }
+   ]
+  },
+  {
+   "heading": "It lands better than you expect",
+   "body": "Studies: people underestimate how good a compliment feels to hear",
+   "narration": "Studies found it feels better to hear than we expect."
+  }
+ ]
+}

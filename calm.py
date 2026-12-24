@@ -117,11 +117,13 @@ class Reel:
             start = level
             if b['action'] == 'in':
                 level = start + (1.0 - start) * ease
-            elif b['action'] == 'out':
+            elif b['action'] == 'sip':
+                level = start + (1.15 - start) * ease
+            elif b['action'] in ('out', 'hum'):
                 level = start + (0.0 - start) * ease
             if t < b['end']:
                 return level
-            level = 1.0 if b['action'] == 'in' else 0.0 if b['action'] == 'out' else level
+            level = {'in': 1.0, 'sip': 1.15, 'out': 0.0, 'hum': 0.0}.get(b['action'], level)
         # Between breaths the circle drifts back to rest, gently.
         last = max((b for b in self.timeline if b['end'] <= t), key=lambda b: b['end'], default=None)
         if last is None:
@@ -151,17 +153,17 @@ class Reel:
         text_block(draw, s['body'], self.f_body, y + 24, (*WHITE, int(a * .85)), width=860)
         if scene == len(self.d['scenes']) - 1 and self.d.get('source_line'):
             text_block(draw, self.d['source_line'], self.f_source, 1700, (*WHITE, int(a * .75)), width=920)
-        if cue:
-            # A breathing pause: a large cue and the seconds left, inside the circle; no captions.
-            label = {'in': 'Breathe in', 'hold': 'Hold', 'out': 'Breathe out'}[cue['action']]
+        if cue and cue['action'] != 'pause':
+            # A breathing beat: a large cue under the text and the seconds left inside the circle.
+            label = {'in': 'Breathe in', 'sip': 'A little more', 'hold': 'Hold', 'out': 'Breathe out', 'hum': 'Hum'}[cue['action']]
             left = max(1, math.ceil(cue['end'] - t - 1e-6))
             lw = draw.textlength(label, font=self.f_cue)
-            draw.text(((W - lw) / 2 + 3, 1384), label, font=self.f_cue, fill=(0, 0, 0, 110))
-            draw.text(((W - lw) / 2, 1380), label, font=self.f_cue, fill=(*self.hi, 255))
+            draw.text(((W - lw) / 2 + 3, 1244), label, font=self.f_cue, fill=(0, 0, 0, 110))
+            draw.text(((W - lw) / 2, 1240), label, font=self.f_cue, fill=(*self.hi, 255))
             num = str(left)
             nw = draw.textlength(num, font=self.f_count)
             draw.text(((W - nw) / 2, 560 - self.f_count.size * 0.62), num, font=self.f_count, fill=(*WHITE, 235))
-        elif group:
+        if group:
             # Captions: the spoken word in warm gold, the rest in white, above Instagram's own buttons.
             parts = [(words[i]['text'], words[i]['start'] <= t < words[i]['end'] or (i == group[-1] and t >= words[i]['end']))
                      for i in group]

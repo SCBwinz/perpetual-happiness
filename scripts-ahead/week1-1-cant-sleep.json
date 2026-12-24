@@ -1,0 +1,52 @@
+{
+ "practice": "Slow breathing in the evening",
+ "format": "breathe",
+ "caption_hook": "Can't sleep? Breathe with this circle.",
+ "caption": "Breathe in as the circle grows, and out as it shrinks. In a 2019 study, 64 young, healthy adults spent 15 minutes each evening for 30 days either breathing slowly like this or using social media. The breathing group rated their sleep better, and the other group's rating showed no clear change. It was a small study, and people rated their own sleep.",
+ "scenes": [
+  {
+   "heading": "Can't sleep?",
+   "body": "Breathe with this circle",
+   "narration": "Can't sleep? Breathe with this circle."
+  },
+  {
+   "heading": "In as it grows, out as it shrinks",
+   "body": "About six breaths a minute",
+   "narration": "Breathe in as it grows. And out, slowly, as it shrinks.",
+   "breath": [
+    {
+     "at": "Breathe in as it grows",
+     "action": "in",
+     "seconds": 4.5
+    },
+    {
+     "at": "And out slowly as it shrinks",
+     "action": "out",
+     "seconds": 5.5
+    }
+   ]
+  },
+  {
+   "heading": "15 minutes of this each evening",
+   "body": "In a 30-day study, people who did this rated their sleep better",
+   "narration": "Again. In. And a long breath out.",
+   "breath": [
+    {
+     "at": "In",
+     "action": "in",
+     "seconds": 4.5
+    },
+    {
+     "at": "And a long breath out",
+     "action": "out",
+     "seconds": 5.5
+    }
+   ]
+  },
+  {
+   "heading": "Now put the phone down",
+   "body": "Study: 64 young, healthy adults, 2019. Stop if you feel dizzy.",
+   "narration": "Now put the phone down, and carry on with your eyes closed."
+  }
+ ]
+}
