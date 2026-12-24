@@ -287,7 +287,7 @@ def duration(path):
     return float(subprocess.check_output(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'default=nw=1:nk=1', str(path)], text=True).strip())
 
 
-DEFAULT_VOICE = 'Charon'
+DEFAULT_VOICE = 'Algenib'
 VOICE_STYLE = ('A deep, warm male voice speaking English with a natural Indian accent, like a calm teacher of meditation '
                'from India talking to one person in a quiet room. Unhurried, about 135 to 150 words per minute, low and '
                'resonant, soft and clear, with short natural pauses between ideas. Kind and grounded, never preachy, '

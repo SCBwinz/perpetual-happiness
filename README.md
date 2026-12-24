@@ -13,7 +13,7 @@ A calm 35 to 45 second Reel each day: one practice from Indian traditions, espec
 
 - Secrets and variables: see `SECRETS.md` and `.env.example`. Put real keys only in Settings > Secrets and variables > Actions, never in a file here.
 - Run **Check service connections** after adding keys.
-- Switches (repository variables): `ENABLE_PUBLISH`, `ENABLE_YOUTUBE`, `YT_PRIVACY` (private first), `ENABLE_SCHEDULE`, `AUTO_PUBLISH`. Optional: `TTS_VOICE` (default Sulafat), `GEMINI_MODEL`, `BRAND_NAME`.
+- Switches (repository variables): `ENABLE_PUBLISH`, `ENABLE_YOUTUBE`, `YT_PRIVACY` (private first), `ENABLE_SCHEDULE`, `AUTO_PUBLISH`. Optional: `TTS_VOICE` (default Algenib, a deep male voice with an Indian accent), `GEMINI_MODEL`, `BRAND_NAME`.
 - `python ph.py render-test` draws a sample Reel locally with no key, to check the look.
 - `docs/` is the website for GitHub Pages (home page and privacy policy), which Google needs for the YouTube upload app. Pages works once the repo is public.
 
