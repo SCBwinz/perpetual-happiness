@@ -1,0 +1,62 @@
+{
+  "practice": "Slow breathing before bed",
+  "format": "breathe",
+  "caption_hook": "Can't sleep? Breathe with this circle.",
+  "caption": "Can't sleep? Breathe with this circle.\n\nBreathe in for about five seconds and out for about seven, so you take around five breaths a minute. Keep going for a few minutes as you lie down.\n\nIf you have a sleep problem that goes on, talk to a doctor.\n\nStudy: Kuula L, ..., Pesonen AK. The effects of presleep slow breathing and music listening on polysomnographic sleep measures. Scientific Reports, 2020.\nThis is general wellbeing information, not medical advice.\n\n#peace #wisdom #happiness",
+  "scenes": [
+    {
+      "heading": "Can't sleep?",
+      "body": "Breathe with this circle",
+      "narration": "Can't sleep? Breathe with this circle. Breathe in slowly.",
+      "breath": [
+        {
+          "after": "Breathe in slowly",
+          "action": "in",
+          "seconds": 5
+        }
+      ]
+    },
+    {
+      "heading": "In for five, out for seven",
+      "body": "About five breaths a minute",
+      "narration": "And out, long and slow.",
+      "breath": [
+        {
+          "after": "long and slow",
+          "action": "out",
+          "seconds": 7
+        }
+      ]
+    },
+    {
+      "heading": "What a small study found",
+      "body": "20 adults, one night before bed",
+      "narration": "In a small 2020 study, it put the body more at rest, though it didn't help people fall asleep faster."
+    },
+    {
+      "heading": "Keep going for a few minutes",
+      "body": "Then let yourself rest",
+      "narration": "Keep going for a few minutes. If sleep trouble goes on, talk to a doctor."
+    }
+  ],
+  "kind": "practice",
+  "topic": "Slow breathing before bed",
+  "term": "Slow breathing before bed",
+  "brand": "Perpetual Happiness",
+  "source_line": "Study: Kuula L, ..., Pesonen AK. The effects of presleep slow breathing and music listening on polysomnographic sleep measures. Scientific Reports, 2020.",
+  "study_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7198497/",
+  "breath_timeline": [
+    {
+      "start": 6.334,
+      "end": 11.334,
+      "action": "in",
+      "seconds": 5
+    },
+    {
+      "start": 15.888,
+      "end": 22.888,
+      "action": "out",
+      "seconds": 7
+    }
+  ]
+}
