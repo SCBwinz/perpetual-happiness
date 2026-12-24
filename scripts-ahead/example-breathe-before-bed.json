@@ -1,0 +1,18 @@
+{
+  "practice": "Slow breathing before bed",
+  "format": "breathe",
+  "caption_hook": "Can't sleep? Breathe with this circle.",
+  "caption": "Breathe in for about five seconds and out for about seven, so you take around five breaths a minute. Keep going for a few minutes as you lie down. Save this for tonight.",
+  "scenes": [
+    {"heading": "Can't sleep?", "body": "Breathe with this circle",
+     "narration": "Can't sleep? Breathe with this circle. Breathe in slowly.",
+     "breath": [{"after": "Breathe in slowly", "action": "in", "seconds": 5}]},
+    {"heading": "In for five, out for seven", "body": "About five breaths a minute",
+     "narration": "And out, long and slow.",
+     "breath": [{"after": "long and slow", "action": "out", "seconds": 7}]},
+    {"heading": "What a small study found", "body": "20 adults, one night before bed",
+     "narration": "In a small 2020 study, it put the body more at rest, though it didn't help people fall asleep faster."},
+    {"heading": "Keep going for a few minutes", "body": "Then let yourself rest",
+     "narration": "Keep going for a few minutes. If sleep trouble goes on, talk to a doctor."}
+  ]
+}

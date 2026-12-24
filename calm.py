@@ -98,11 +98,42 @@ class Reel:
         self.orb = glow(self.glow_color, 170)
         self.f_brand, self.f_head = font(34), font(76)
         self.f_body, self.f_cap, self.f_source = font(44), font(64), font(30)
+        self.f_cue, self.f_count = font(96), font(120)
+        self.timeline = sorted(d.get('breath_timeline') or [], key=lambda b: b['start'])
+
+    def breath_at(self, t):
+        return next((b for b in self.timeline if b['start'] <= t < b['end']), None)
+
+    def breath_phase(self, t):
+        """0 is the circle at rest, 1 is full. With timed breaths it follows them exactly; otherwise a slow 8 s cycle."""
+        if not self.timeline:
+            return 0.5 - 0.5 * math.cos(2 * math.pi * t / BREATH)
+        level = 0.25
+        for b in self.timeline:
+            if t < b['start']:
+                break
+            k = min(1.0, (t - b['start']) / max(0.1, b['end'] - b['start']))
+            ease = 0.5 - 0.5 * math.cos(math.pi * k)
+            start = level
+            if b['action'] == 'in':
+                level = start + (1.0 - start) * ease
+            elif b['action'] == 'out':
+                level = start + (0.0 - start) * ease
+            if t < b['end']:
+                return level
+            level = 1.0 if b['action'] == 'in' else 0.0 if b['action'] == 'out' else level
+        # Between breaths the circle drifts back to rest, gently.
+        last = max((b for b in self.timeline if b['end'] <= t), key=lambda b: b['end'], default=None)
+        if last is None:
+            return 0.25 + 0.05 * math.sin(2 * math.pi * t / BREATH)
+        k = min(1.0, (t - last['end']) / 2.0)
+        return level + (0.25 - level) * (0.5 - 0.5 * math.cos(math.pi * k))
 
     def frame(self, t, scene, fade, words, group):
         img = self.bg.copy()
         # The breathing circle: grows on the in-breath, shrinks on the out-breath.
-        phase = 0.5 - 0.5 * math.cos(2 * math.pi * t / BREATH)
+        cue = self.breath_at(t)
+        phase = self.breath_phase(t)
         scale = 0.78 + 0.32 * phase
         size = int(self.orb.width * scale)
         orb = self.orb.resize((size, size), Image.BILINEAR)
@@ -120,7 +151,17 @@ class Reel:
         text_block(draw, s['body'], self.f_body, y + 24, (*WHITE, int(a * .85)), width=860)
         if scene == len(self.d['scenes']) - 1 and self.d.get('source_line'):
             text_block(draw, self.d['source_line'], self.f_source, 1700, (*WHITE, int(a * .75)), width=920)
-        if group:
+        if cue:
+            # A breathing pause: a large cue and the seconds left, inside the circle; no captions.
+            label = {'in': 'Breathe in', 'hold': 'Hold', 'out': 'Breathe out'}[cue['action']]
+            left = max(1, math.ceil(cue['end'] - t - 1e-6))
+            lw = draw.textlength(label, font=self.f_cue)
+            draw.text(((W - lw) / 2 + 3, 1384), label, font=self.f_cue, fill=(0, 0, 0, 110))
+            draw.text(((W - lw) / 2, 1380), label, font=self.f_cue, fill=(*self.hi, 255))
+            num = str(left)
+            nw = draw.textlength(num, font=self.f_count)
+            draw.text(((W - nw) / 2, 560 - self.f_count.size * 0.62), num, font=self.f_count, fill=(*WHITE, 235))
+        elif group:
             # Captions: the spoken word in warm gold, the rest in white, above Instagram's own buttons.
             parts = [(words[i]['text'], words[i]['start'] <= t < words[i]['end'] or (i == group[-1] and t >= words[i]['end']))
                      for i in group]

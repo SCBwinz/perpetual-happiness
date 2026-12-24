@@ -50,5 +50,57 @@
       "limits": "Anxiety, depression and life satisfaction did not change in either group, and the group was small."
     },
     "safety": "Walk where it is safe, and go with someone if your balance is not steady."
+  },
+  {
+    "practice": "Bhramari, the humming bee breath",
+    "tradition": "Bhramari is a pranayama named after the black bee, bhramara. You breathe out slowly while humming like a bee.",
+    "how_to": "Breathe in through the nose for three or four seconds, then breathe out slowly for six to eight seconds while humming 'mmm' with the lips closed.",
+    "study": {
+      "citation": "Trivedi G, ..., Shah S. Humming (Simple Bhramari Pranayama) as a Stress Buster. Cureus, 2023.",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10182780/",
+      "design": "23 adults wore a heart monitor for at least 16 hours and hummed for at least 15 minutes; the study compared humming with physical activity, emotional stress and sleep.",
+      "findings": "Humming showed the lowest stress index of the four activities on the heart-rhythm measures.",
+      "limits": "A small pilot study, and the activities lasted different lengths of time."
+    },
+    "safety": "Hum gently. Stop if you feel dizzy."
+  },
+  {
+    "practice": "Slow breathing before bed",
+    "tradition": "Jain and yogic traditions end the day by slowing down the breath and the mind before rest.",
+    "how_to": "Breathe in slowly for about five seconds and out for about seven, so you take around five breaths a minute.",
+    "study": {
+      "citation": "Kuula L, ..., Pesonen AK. The effects of presleep slow breathing and music listening on polysomnographic sleep measures. Scientific Reports, 2020.",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7198497/",
+      "design": "20 healthy young adults did 30 minutes of slow breathing at five breaths a minute about an hour before bed on one night, and had an ordinary evening on another night.",
+      "findings": "Slow breathing immediately raised heart rate variability, a sign of the body at rest. It did not help people fall asleep faster, and the authors say it had no strong effect on sleep quality.",
+      "limits": "A small pilot study with only one night of practice."
+    },
+    "safety": "If you have a sleep problem that goes on, talk to a doctor."
+  },
+  {
+    "practice": "Three good things",
+    "tradition": "Indian traditions teach contentment, santosh: noticing the good that is already here, at the end of each day.",
+    "how_to": "Each night, write down three things that went well today, and why each one happened.",
+    "study": {
+      "citation": "Seligman MEP, Steen TA, Park N, Peterson C. Positive psychology progress: empirical validation of interventions. American Psychologist, 2005, 60(5), 410-421.",
+      "url": "https://www.wisebrain.org/papers/PosPsyProgress.pdf",
+      "design": "411 adults online completed all follow-ups; one group wrote three good things and their causes every night for one week.",
+      "findings": "That group became happier and less depressed, and the effect lasted to the six-month follow-up.",
+      "limits": "Every group felt better right after the first week; the difference showed up in later follow-ups. People who kept the habit going gained the most."
+    },
+    "safety": ""
+  },
+  {
+    "practice": "Giving on Makar Sankranti",
+    "tradition": "Makar Sankranti in mid-January is a day of daan, giving, and of sharing til-gud sweets with neighbours.",
+    "how_to": "Today, spend a small amount on someone else: a sweet for a neighbour, a gift for a helper, a donation.",
+    "study": {
+      "citation": "Dunn EW, Aknin LB, Norton MI. Spending money on others promotes happiness. Science, 2008, 319, 1687-1688.",
+      "url": "https://dash.harvard.edu/server/api/core/bitstreams/7312037c-e309-6bd4-e053-0100007fdf3b/content",
+      "design": "People on a university campus were given 5 or 20 dollars to spend by evening, either on themselves or on someone else.",
+      "findings": "Those who spent it on someone else felt happier that evening, and the amount did not matter.",
+      "limits": "One day's mood, on one North American campus, and the authors note giving does not always lift happiness."
+    },
+    "safety": ""
   }
 ]

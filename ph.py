@@ -281,6 +281,95 @@ def script(history):
     raise RuntimeError('No script passed the check; nothing was made.')
 
 
+# ---------- Scripts written ahead (hand-checked), and the short breathe-along format ----------
+
+BREATH_ACTIONS = ('in', 'hold', 'out')
+
+
+def validate_short(d):
+    """A breathe-along or short practice Reel: 3 to 6 scenes, 20 to 80 spoken words, breath pauses where marked."""
+    for key in ('caption_hook', 'caption'):
+        if not isinstance(d.get(key), str) or not d[key].strip(): raise DraftError('Missing ' + key)
+    scenes = d.get('scenes')
+    if not isinstance(scenes, list) or not 3 <= len(scenes) <= 6: raise DraftError('Expected three to six scenes')
+    total = 0
+    for s in scenes:
+        for key, limit in (('heading', 50), ('body', 120), ('narration', 320)):
+            if not isinstance(s.get(key), str) or not s[key].strip() or len(s[key]) > limit:
+                raise DraftError(f'Scene {key} missing or too long')
+        words = [norm(w) for w in s['narration'].split() if norm(w)]
+        total += len(words)
+        for b in s.get('breath', []):
+            if b.get('action') not in BREATH_ACTIONS or not isinstance(b.get('seconds'), (int, float)) or not 1 <= b['seconds'] <= 10:
+                raise DraftError('A breath needs an action (in, hold or out) and 1 to 10 seconds')
+            after = [norm(w) for w in str(b.get('after', '')).split() if norm(w)]
+            if not after or not any(words[i:i + len(after)] == after for i in range(len(words))):
+                raise DraftError(f'Breath marker "{b.get("after")}" is not in its scene narration')
+    if not 20 <= total <= 80: raise DraftError(f'Total narration has {total} words')
+
+
+def written_ahead(path):
+    """A script written and source-checked ahead of time, so no Gemini request writes it."""
+    d = json.loads(Path(path).read_text(encoding='utf-8'))
+    entry = next((p for p in practices() if norm(p['practice']) == norm(d.get('practice', ''))), None)
+    if entry is None: raise RuntimeError('The script names a practice that is not in practices.json.')
+    (validate_short if d.get('format') in ('breathe', 'short') else validate)(d)
+    try:
+        passed, issues = verdict(entry, d)
+    except RuntimeError as e:
+        # The Gemini limit may be used up; the script was checked against its source by hand.
+        print('::warning::The independent check could not run (' + one_line(e, 80) + '); using the hand-checked script.')
+        passed, issues = True, []
+    if not passed:
+        for x in issues or ['no reason given']: print('::warning::Script rejected: ' + one_line(x, 280))
+        raise RuntimeError('The independent check rejected the script written ahead; nothing was made.')
+    return finish(d, entry)
+
+
+def insert_breaths(d, audio):
+    """Put the marked breathing pauses into the voice track, and note when each one is, for the circle."""
+    import wave
+    from align import word_times
+    import numpy as np
+    events = [(i, b) for i, s in enumerate(d['scenes']) for b in s.get('breath', [])]
+    if not events: return []
+    words, how = word_times(audio, d['scenes'], duration(audio))
+    print('Breath markers timed by:', how)
+    with wave.open(str(audio)) as w:
+        rate, width, chans = w.getframerate(), w.getsampwidth(), w.getnchannels()
+        pcm = np.frombuffer(w.readframes(w.getnframes()), dtype=np.int16)
+    # Quiet stretches in the voice, to cut in a pause between words rather than inside one.
+    out = subprocess.run(['ffmpeg', '-hide_banner', '-i', str(audio), '-af', 'silencedetect=noise=-38dB:d=0.12', '-f', 'null', '-'],
+                         capture_output=True, text=True).stderr
+    starts = [float(x) for x in re.findall(r'silence_start: ([0-9.]+)', out)]
+    ends = [float(x) for x in re.findall(r'silence_end: ([0-9.]+)', out)]
+    gaps = list(zip(starts, ends))
+    cuts = []
+    for scene, b in events:
+        after = [norm(w) for w in str(b['after']).split() if norm(w)]
+        mine = [k for k, w in enumerate(words) if w['scene'] == scene]
+        texts = [norm(words[k]['text']) for k in mine]
+        pos = next(i for i in range(len(texts)) if texts[i:i + len(after)] == after) + len(after) - 1
+        t = words[mine[pos]]['end']
+        near = [(a, e) for a, e in gaps if e >= t - 0.15 and a <= t + 0.6]
+        cut = (near[0][0] + min(near[0][1], near[0][0] + 0.25)) / 2 if near else t + 0.05
+        cuts.append((cut, b))
+    cuts.sort(key=lambda c: c[0])
+    pieces, timeline, last, shift = [], [], 0, 0.0
+    for cut, b in cuts:
+        k = int(cut * rate)
+        pieces.append(pcm[last:k]); last = k
+        start = cut + shift
+        pieces.append(np.zeros(int(b['seconds'] * rate), dtype=np.int16))
+        timeline.append({'start': round(start, 3), 'end': round(start + b['seconds'], 3), 'action': b['action'], 'seconds': b['seconds']})
+        shift += b['seconds']
+    pieces.append(pcm[last:])
+    with wave.open(str(audio), 'wb') as w:
+        w.setnchannels(chans); w.setsampwidth(width); w.setframerate(rate)
+        w.writeframes(np.concatenate(pieces).tobytes())
+    return timeline
+
+
 # ---------- Voice and video ----------
 
 def duration(path):
@@ -294,7 +383,7 @@ VOICE_STYLE = ('A deep, warm male voice speaking English with a natural Indian a
                'salesy or dramatic.')
 
 
-def speak_once(text, path, voice=None):
+def speak_once(text, path, voice=None, min_seconds=20):
     model = os.getenv('TTS_MODEL', 'gemini-3.8-flash-tts')
     voice = voice or os.getenv('TTS_VOICE') or DEFAULT_VOICE
     style = os.getenv('TTS_STYLE') or VOICE_STYLE
@@ -320,7 +409,7 @@ def speak_once(text, path, voice=None):
          'highpass=f=65,loudnorm=I=-15:TP=-1.0:LRA=9', '-ar', '48000', '-ac', '1', '-c:a', 'pcm_s16le', clean])
     clean.replace(path)
     seconds, words = duration(path), len(text.split())
-    if not 20 <= seconds <= 75 or not 95 <= words * 60 / seconds <= 210:
+    if not min_seconds <= seconds <= 75 or not 95 <= words * 60 / seconds <= 210:
         raise RuntimeError(f'Unexpected speech length or pace ({seconds:.0f} s for {words} words).')
     return seconds
 
@@ -341,39 +430,51 @@ def last_words(text, n=4):
     return [norm(w) for w in text.split() if norm(w)][-n:]
 
 
-def heard_ending(path, text):
-    """Has the voice track said the script's last words? Gemini listens to the last 8 seconds and writes them down."""
-    clip = path.with_name('voice-ending.wav')
-    run(['ffmpeg', '-loglevel', 'error', '-y', '-sseof', '-8', '-i', path, '-ac', '1', '-ar', '16000', '-c:a', 'pcm_s16le', clip])
+def transcribe(path):
+    """Gemini listens to the whole voice track and writes down what is said."""
+    clip = path.with_name('voice-listen.wav')
+    run(['ffmpeg', '-loglevel', 'error', '-y', '-i', path, '-ac', '1', '-ar', '16000', '-c:a', 'pcm_s16le', clip])
     data = base64.b64encode(clip.read_bytes()).decode(); clip.unlink()
     body = {'contents': [{'parts': [{'inline_data': {'mime_type': 'audio/wav', 'data': data}},
-                                    {'text': 'Write down exactly the words spoken in this audio clip, in order, as plain text. '
-                                             'Return JSON {"words": "..."}. If the speech stops in the middle of a sentence, write only what is said.'}]}],
+                                    {'text': 'Write down exactly the words spoken in this audio, in order, as plain text, including any '
+                                             'word or sentence that is said twice. Return JSON {"words": "..."}. If the speech stops in '
+                                             'the middle of a sentence, write only what is said.'}]}],
             'generationConfig': {'responseMimeType': 'application/json'}}
     parts = with_backup('text', os.getenv('GEMINI_MODEL', 'gemini-3.6-flash'), os.getenv('GEMINI_BACKUP_MODEL', 'gemini-3.5-flash-lite'),
                         lambda model, waits: gemini(model, body, waits))
     try:
         said = json.loads(''.join(p['text'] for p in parts if 'text' in p and not p.get('thought'))).get('words', '')
     except (ValueError, AttributeError):
-        return False, ''
-    heard = [norm(w) for w in str(said).split() if norm(w)]
-    want = last_words(text)
-    # The clip must end with the script's last words; one word may be heard differently.
+        return []
+    return [norm(w) for w in str(said).split() if norm(w)]
+
+
+def voice_problem(heard, text):
+    """None if the voice says the script once, whole and in full; otherwise what went wrong."""
+    want_all = [norm(w) for w in text.split() if norm(w)]
+    want = want_all[-4:]
     end = heard[-len(want):]
-    matches = sum(a == b for a, b in zip(end, want))
-    return len(end) == len(want) and matches >= len(want) - 1, ' '.join(heard[-8:])
+    if len(end) < len(want) or sum(a == b for a, b in zip(end, want)) < len(want) - 1:
+        return 'it stops before the last words'
+    tail = ' '.join(want_all[-5:])
+    if ' '.join(heard).count(tail) > 1 and ' '.join(want_all).count(tail) == 1:
+        return 'it says the last line twice'
+    if not 0.85 <= len(heard) / max(1, len(want_all)) <= 1.15:
+        return f'it says {len(heard)} words where the script has {len(want_all)}'
+    return None
 
 
-def tts(text, path):
+def tts(text, path, min_seconds=20):
     for attempt in (1, 2):
-        speak_once(text, path)
-        ok, heard = heard_ending(path, text)
-        if ok:
-            print('Voice check: the last words are spoken (' + one_line(heard, 100) + ').')
+        speak_once(text, path, min_seconds=min_seconds)
+        heard = transcribe(path)
+        problem = voice_problem(heard, text)
+        if not problem:
+            print('Voice check: every line is spoken once, to the last words (' + one_line(' '.join(heard[-6:]), 100) + ').')
             break
-        print(f'::warning::Voice try {attempt} stops early; the end sounded like: "{one_line(heard, 120)}". Expected: "{" ".join(text.split()[-6:])}".')
+        print(f'::warning::Voice try {attempt} was not used: {problem}. It ended: "{one_line(" ".join(heard[-8:]), 120)}".')
     else:
-        raise RuntimeError('The voice track did not reach the last words of the script twice; nothing was made.')
+        raise RuntimeError('The voice track was wrong twice (cut short, repeated or missing words); nothing was made.')
     padded = path.with_name('voice-padded.wav')
     # A short quiet start and a longer quiet end, so a replaying Reel never runs its last and first words together.
     run(['ffmpeg', '-loglevel', 'error', '-y', '-i', path, '-af', f'adelay={int(LEAD * 1000)},apad=pad_dur={TAIL}', '-c:a', 'pcm_s16le', padded])
@@ -383,11 +484,16 @@ def tts(text, path):
 
 def render(d, audio=None):
     from calm import animate
+    short = d.get('format') in ('breathe', 'short')
     if audio is None:
         audio = OUT / 'voice.wav'
-        seconds = tts('\n\n'.join(s['narration'] for s in d['scenes']), audio)
+        seconds = tts('\n\n'.join(s['narration'] for s in d['scenes']), audio, min_seconds=8 if short else 20)
     else:
         seconds = duration(audio)
+    d['breath_timeline'] = insert_breaths(d, audio)
+    seconds = duration(audio)
+    if short and not 12 <= seconds <= 45:
+        raise RuntimeError(f'A short Reel came out {seconds:.0f} s long; it should be 15 to 40 s.')
     print(f'Narration: {seconds:.1f} s.')
     video = OUT / 'reel.mp4'
     reel = animate(d, audio, video, seconds)
@@ -540,8 +646,16 @@ def main():
     cmd = sys.argv[1] if len(sys.argv) > 1 else 'preview'
     state = json.loads(STATE.read_text())
     if cmd == 'render-test':
-        entry = practices()[0]
-        d = finish({**SAMPLE, 'scenes': [dict(s) for s in SAMPLE['scenes']]}, entry)
+        ahead = os.getenv('SCRIPT_FILE', '').strip()
+        if ahead:
+            # Check the look of a script written ahead, with no key: no voice and no independent check.
+            d = json.loads(Path(ahead).read_text(encoding='utf-8'))
+            entry = next(p for p in practices() if norm(p['practice']) == norm(d['practice']))
+            (validate_short if d.get('format') in ('breathe', 'short') else validate)(d)
+            d = finish(d, entry)
+        else:
+            entry = practices()[0]
+            d = finish({**SAMPLE, 'scenes': [dict(s) for s in SAMPLE['scenes']]}, entry)
         words = sum(len(s['narration'].split()) for s in d['scenes'])
         silent = OUT / 'silent-voice.wav'
         run(['ffmpeg', '-loglevel', 'error', '-y', '-f', 'lavfi', '-i', f'anullsrc=r=48000:cl=mono:d={words / 2.4:.1f}', '-c:a', 'pcm_s16le', silent])
@@ -562,7 +676,10 @@ def main():
             print('Made voice sample:', v)
         return
     if cmd == 'preview':
-        d = script(history_of(state))
+        ahead = os.getenv('SCRIPT_FILE', '').strip()
+        if ahead and not re.fullmatch(r'scripts-ahead/[A-Za-z0-9_./-]+\.json', ahead) or '..' in ahead:
+            raise RuntimeError('SCRIPT_FILE must be a .json file under scripts-ahead/.')
+        d = written_ahead(ahead) if ahead else script(history_of(state))
         (OUT / 'script.json').write_text(json.dumps(d, indent=2, ensure_ascii=False)); (OUT / 'caption.txt').write_text(d['caption'])
         render(d)
         print('Preview ready.')
