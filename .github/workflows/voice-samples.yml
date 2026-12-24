@@ -1,0 +1,44 @@
+name: Make voice samples
+
+# Short voice samples for choosing the channel's voice. They go to the previews branch; nothing is posted.
+on:
+  workflow_dispatch:
+    inputs:
+      voices:
+        description: Gemini voice names, separated by commas
+        type: string
+        default: 'Charon,Algenib,Alnilam'
+
+permissions:
+  contents: write
+
+jobs:
+  samples:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+      VOICES: ${{ inputs.voices }}
+      TTS_MODEL: ${{ vars.TTS_MODEL || 'gemini-3.8-flash-tts' }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          command -v ffmpeg || { sudo apt-get update >/dev/null && sudo apt-get install -y ffmpeg >/dev/null; }
+          pip install -r requirements.txt
+      - run: python ph.py voice-samples
+      - name: Save the samples to the previews branch
+        run: |
+          mkdir -p "$RUNNER_TEMP/samples" && mv output/voice-sample-*.mp3 "$RUNNER_TEMP/samples/"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git fetch origin previews && git checkout -q -B previews origin/previews
+          rm -rf voice-samples && mkdir -p voice-samples && cp "$RUNNER_TEMP"/samples/*.mp3 voice-samples/
+          git add -A voice-samples
+          git commit -qm "Voice samples from run $GITHUB_RUN_ID" || exit 0
+          git push -q origin previews
+          echo "::notice::Saved $(ls voice-samples | wc -l) voice samples to the previews branch."

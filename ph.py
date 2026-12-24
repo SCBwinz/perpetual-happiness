@@ -287,12 +287,17 @@ def duration(path):
     return float(subprocess.check_output(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'default=nw=1:nk=1', str(path)], text=True).strip())
 
 
-def speak_once(text, path):
+DEFAULT_VOICE = 'Charon'
+VOICE_STYLE = ('A deep, warm male voice speaking English with a natural Indian accent, like a calm teacher of meditation '
+               'from India talking to one person in a quiet room. Unhurried, about 135 to 150 words per minute, low and '
+               'resonant, soft and clear, with short natural pauses between ideas. Kind and grounded, never preachy, '
+               'salesy or dramatic.')
+
+
+def speak_once(text, path, voice=None):
     model = os.getenv('TTS_MODEL', 'gemini-3.8-flash-tts')
-    voice = os.getenv('TTS_VOICE', 'Sulafat')
-    style = os.getenv('TTS_STYLE') or ('A warm, calm, gentle teacher speaking to one person in a quiet room. Unhurried, '
-                                      'about 140 to 155 words per minute, soft and clear, with short natural pauses '
-                                      'between ideas. Kind and grounded, never preachy, salesy or dramatic.')
+    voice = voice or os.getenv('TTS_VOICE') or DEFAULT_VOICE
+    style = os.getenv('TTS_STYLE') or VOICE_STYLE
     if not re.fullmatch(r'gemini-3\.8-flash(?:-lite)?-tts', model):
         raise RuntimeError('Choose gemini-3.8-flash-tts or gemini-3.8-flash-lite-tts.')
     backup = 'gemini-3.8-flash-lite-tts' if model == 'gemini-3.8-flash-tts' else 'gemini-3.8-flash-tts'
@@ -320,7 +325,16 @@ def speak_once(text, path):
     return seconds
 
 
+def sample_voice(text, path, voice):
+    try:
+        speak_once(text, path, voice)
+    except RuntimeError as e:
+        # A sample is short, so the Reel's 20-second minimum doesn't apply; keep the file if it was made.
+        if not path.exists() or 'Unexpected speech length' not in str(e): raise
+
+
 TAIL = 1.6  # seconds of quiet after the last word, so Instagram's player never cuts it off
+LEAD = 0.4  # seconds of quiet before the first word
 
 
 def last_words(text, n=4):
@@ -361,7 +375,8 @@ def tts(text, path):
     else:
         raise RuntimeError('The voice track did not reach the last words of the script twice; nothing was made.')
     padded = path.with_name('voice-padded.wav')
-    run(['ffmpeg', '-loglevel', 'error', '-y', '-i', path, '-af', f'apad=pad_dur={TAIL}', '-c:a', 'pcm_s16le', padded])
+    # A short quiet start and a longer quiet end, so a replaying Reel never runs its last and first words together.
+    run(['ffmpeg', '-loglevel', 'error', '-y', '-i', path, '-af', f'adelay={int(LEAD * 1000)},apad=pad_dur={TAIL}', '-c:a', 'pcm_s16le', padded])
     padded.replace(path)
     return duration(path)
 
@@ -532,6 +547,19 @@ def main():
         run(['ffmpeg', '-loglevel', 'error', '-y', '-f', 'lavfi', '-i', f'anullsrc=r=48000:cl=mono:d={words / 2.4:.1f}', '-c:a', 'pcm_s16le', silent])
         render(d, silent)
         print('Sample Reel written to output/reel.mp4 (no voice).')
+        return
+    if cmd == 'voice-samples':
+        # Short samples of deep male voices with the channel's style, for the owner to choose from. Nothing is posted.
+        text = ('Jain kayotsarga means letting go of the body. Breathe in through your nose, take one more small sip of air, '
+                'then let it all out, slowly. Try five slow breaths, right where you are.')
+        voices = [v for v in os.getenv('VOICES', 'Charon,Algenib,Alnilam').split(',') if re.fullmatch(r'[A-Za-z]{3,20}', v.strip())]
+        for v in voices:
+            v = v.strip(); wav = OUT / f'voice-{v}.wav'
+            # Samples are shorter than a Reel, so they skip the Reel's length check.
+            sample_voice(text, wav, v)
+            run(['ffmpeg', '-loglevel', 'error', '-y', '-i', wav, '-c:a', 'libmp3lame', '-b:a', '128k', OUT / f'voice-sample-{v.lower()}.mp3'])
+            wav.unlink()
+            print('Made voice sample:', v)
         return
     if cmd == 'preview':
         d = script(history_of(state))

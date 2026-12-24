@@ -33,7 +33,7 @@ jobs:
       GEMINI_MODEL: ${{ vars.GEMINI_MODEL || 'gemini-3.6-flash' }}
       GEMINI_BACKUP_MODEL: ${{ vars.GEMINI_BACKUP_MODEL || 'gemini-3.5-flash-lite' }}
       TTS_MODEL: ${{ vars.TTS_MODEL || 'gemini-3.8-flash-tts' }}
-      TTS_VOICE: ${{ vars.TTS_VOICE || 'Sulafat' }}
+      TTS_VOICE: ${{ vars.TTS_VOICE }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
