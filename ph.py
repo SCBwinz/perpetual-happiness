@@ -287,7 +287,7 @@ def duration(path):
     return float(subprocess.check_output(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'default=nw=1:nk=1', str(path)], text=True).strip())
 
 
-def tts(text, path):
+def speak_once(text, path):
     model = os.getenv('TTS_MODEL', 'gemini-3.8-flash-tts')
     voice = os.getenv('TTS_VOICE', 'Sulafat')
     style = os.getenv('TTS_STYLE') or ('A warm, calm, gentle teacher speaking to one person in a quiet room. Unhurried, '
@@ -320,6 +320,52 @@ def tts(text, path):
     return seconds
 
 
+TAIL = 1.6  # seconds of quiet after the last word, so Instagram's player never cuts it off
+
+
+def last_words(text, n=4):
+    return [norm(w) for w in text.split() if norm(w)][-n:]
+
+
+def heard_ending(path, text):
+    """Has the voice track said the script's last words? Gemini listens to the last 8 seconds and writes them down."""
+    clip = path.with_name('voice-ending.wav')
+    run(['ffmpeg', '-loglevel', 'error', '-y', '-sseof', '-8', '-i', path, '-ac', '1', '-ar', '16000', '-c:a', 'pcm_s16le', clip])
+    data = base64.b64encode(clip.read_bytes()).decode(); clip.unlink()
+    body = {'contents': [{'parts': [{'inline_data': {'mime_type': 'audio/wav', 'data': data}},
+                                    {'text': 'Write down exactly the words spoken in this audio clip, in order, as plain text. '
+                                             'Return JSON {"words": "..."}. If the speech stops in the middle of a sentence, write only what is said.'}]}],
+            'generationConfig': {'responseMimeType': 'application/json'}}
+    parts = with_backup('text', os.getenv('GEMINI_MODEL', 'gemini-3.6-flash'), os.getenv('GEMINI_BACKUP_MODEL', 'gemini-3.5-flash-lite'),
+                        lambda model, waits: gemini(model, body, waits))
+    try:
+        said = json.loads(''.join(p['text'] for p in parts if 'text' in p and not p.get('thought'))).get('words', '')
+    except (ValueError, AttributeError):
+        return False, ''
+    heard = [norm(w) for w in str(said).split() if norm(w)]
+    want = last_words(text)
+    # The clip must end with the script's last words; one word may be heard differently.
+    end = heard[-len(want):]
+    matches = sum(a == b for a, b in zip(end, want))
+    return len(end) == len(want) and matches >= len(want) - 1, ' '.join(heard[-8:])
+
+
+def tts(text, path):
+    for attempt in (1, 2):
+        speak_once(text, path)
+        ok, heard = heard_ending(path, text)
+        if ok:
+            print('Voice check: the last words are spoken (' + one_line(heard, 100) + ').')
+            break
+        print(f'::warning::Voice try {attempt} stops early; the end sounded like: "{one_line(heard, 120)}". Expected: "{" ".join(text.split()[-6:])}".')
+    else:
+        raise RuntimeError('The voice track did not reach the last words of the script twice; nothing was made.')
+    padded = path.with_name('voice-padded.wav')
+    run(['ffmpeg', '-loglevel', 'error', '-y', '-i', path, '-af', f'apad=pad_dur={TAIL}', '-c:a', 'pcm_s16le', padded])
+    padded.replace(path)
+    return duration(path)
+
+
 def render(d, audio=None):
     from calm import animate
     if audio is None:
@@ -331,6 +377,12 @@ def render(d, audio=None):
     video = OUT / 'reel.mp4'
     reel = animate(d, audio, video, seconds)
     reel.cover(OUT / 'cover.jpg')
+    # The finished video must keep the whole voice track, quiet tail included.
+    lengths = subprocess.check_output(['ffprobe', '-v', 'error', '-show_entries', 'stream=codec_type,duration', '-of', 'csv=p=0', str(video)], text=True)
+    found = {kind: float(sec) for kind, sec in (line.split(',') for line in lengths.split()) if sec not in ('', 'N/A')}
+    if set(found) != {'video', 'audio'} or min(found.values()) < seconds - 0.15:
+        raise RuntimeError(f'The finished video is shorter than its voice track ({found}, voice {seconds:.2f} s).')
+    print(f"Finished video: {found['video']:.2f} s of picture, {found['audio']:.2f} s of sound, voice {seconds:.2f} s.")
     return video
 
 
