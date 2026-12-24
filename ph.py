@@ -364,6 +364,12 @@ def insert_breaths(d, audio):
         timeline.append({'start': round(start, 3), 'end': round(start + b['seconds'], 3), 'action': b['action'], 'seconds': b['seconds']})
         shift += b['seconds']
     pieces.append(pcm[last:])
+    # Keep the word timings found before the pauses went in, moved along by each pause, for the captions.
+    timed = []
+    for w in words:
+        moved = sum(b['seconds'] for c, b in cuts if c <= w['start'])
+        timed.append({**w, 'start': round(w['start'] + moved, 3), 'end': round(w['end'] + moved, 3)})
+    d['_word_times'] = (timed, how + ', moved for the breathing pauses')
     with wave.open(str(audio), 'wb') as w:
         w.setnchannels(chans); w.setsampwidth(width); w.setframerate(rate)
         w.writeframes(np.concatenate(pieces).tobytes())
@@ -682,6 +688,8 @@ def main():
         d = written_ahead(ahead) if ahead else script(history_of(state))
         (OUT / 'script.json').write_text(json.dumps(d, indent=2, ensure_ascii=False)); (OUT / 'caption.txt').write_text(d['caption'])
         render(d)
+        # Save the script again with the breathing pauses' timing, for the record.
+        (OUT / 'script.json').write_text(json.dumps(d, indent=2, ensure_ascii=False))
         print('Preview ready.')
         return
     if cmd == 'publish-instagram':

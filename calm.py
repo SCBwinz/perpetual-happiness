@@ -201,7 +201,7 @@ def pad(seconds, path):
 def animate(d, audio, out, seconds, day=None):
     """Render the Reel to out (an .mp4) with the narration in audio. Returns the Reel, for its cover."""
     reel = Reel(d, seconds, day)
-    words, how = word_times(audio, d['scenes'], seconds)
+    words, how = d.pop('_word_times', None) or word_times(audio, d['scenes'], seconds)
     print('Caption timing:', how)
     cuts = scene_cuts(words, d['scenes'], seconds) or [seconds * i / len(d['scenes']) for i in range(len(d['scenes']) + 1)]
     groups = caption_groups(words)
