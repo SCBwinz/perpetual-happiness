@@ -110,8 +110,8 @@
   "study": {
    "citation": "Laborde S, Hosang T, Mosley E, Dosseville F. Influence of a 30-Day Slow-Paced Breathing Intervention Compared to Social Media Use on Subjective Sleep Quality and Cardiac Vagal Activity. Journal of Clinical Medicine, 2019.",
    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6406675/",
-   "design": "64 healthy young adults, aged 18 to 29, were split at random: one group did slow-paced breathing (4.5 seconds in, 5.5 seconds out) for 15 minutes each evening for 30 days, the other used social media for the same time.",
-   "findings": "The breathing group rated their own sleep quality better after 30 days; the social media group showed no significant change.",
+   "design": "64 healthy young adults, aged 18 to 29, with no sleep disorder (a sleep score under 5), were split at random: one group did slow-paced breathing (4.5 seconds in, 5.5 seconds out) for 15 minutes each evening for 30 days, the other used social media for the same time.",
+   "findings": "The breathing group rated their own sleep quality better after 30 days; the social media group showed no significant change. The gap between the two groups after 30 days was only a tendency.",
    "limits": "Sleep was self-rated, not measured in a sleep lab; the sample was young and healthy; there was no other breathing control."
   },
   "safety": "Stop if you feel dizzy. If poor sleep goes on for weeks, see a doctor."
