@@ -315,6 +315,8 @@ def written_ahead(path):
     entry = next((p for p in practices() if norm(p['practice']) == norm(d.get('practice', ''))), None)
     if entry is None: raise RuntimeError('The script names a practice that is not in practices.json.')
     (validate_short if d.get('format') in ('breathe', 'short') else validate)(d)
+    # The checker sees the full caption, with the safety line, study and disclaimer that are added to every post.
+    d = finish(d, entry)
     try:
         passed, issues = verdict(entry, d)
     except RuntimeError as e:
@@ -324,7 +326,7 @@ def written_ahead(path):
     if not passed:
         for x in issues or ['no reason given']: print('::warning::Script rejected: ' + one_line(x, 280))
         raise RuntimeError('The independent check rejected the script written ahead; nothing was made.')
-    return finish(d, entry)
+    return d
 
 
 def _phrase_at(words, scene, marker):
