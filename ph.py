@@ -416,7 +416,7 @@ DEFAULT_VOICE = 'Algenib'
 VOICE_STYLE = ('A deep, warm male voice speaking English with a natural Indian accent, like a calm teacher of meditation '
                'from India talking to one person in a quiet room. Unhurried, about 135 to 150 words per minute, low and '
                'resonant, soft and clear, with short natural pauses between ideas. Kind and grounded, never preachy, '
-               'salesy or dramatic.')
+               'salesy or dramatic. Read only the words written: never hum, sing, chant or add sounds.')
 
 
 def speak_once(text, path, voice=None, min_seconds=20):

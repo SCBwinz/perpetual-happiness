@@ -2,17 +2,17 @@
  "practice": "Bhramari, the humming bee breath",
  "format": "breathe",
  "caption_hook": "One long humming breath. Try it with me.",
- "caption": "This is Bhramari, the bee breath: breathe in through the nose, then hum all the way out. In a 2023 study of 23 people, a stress index read from the heartbeat was lowest while they hummed, lower than during exercise, emotional stress or sleep. It is a small study and it measured the moment of humming, not lasting change.",
+ "caption": "This is Bhramari, the bee breath: breathe in through the nose, then breathe out slowly with your lips closed, humming like a bee. In a 2023 study of 23 people, a stress index read from the heartbeat was lowest while they hummed, lower than during exercise, emotional stress or sleep. It is a small study and it measured the moment of humming, not lasting change.",
  "scenes": [
   {
    "heading": "Hum one long breath with me",
    "body": "Bhramari, the bee breath",
-   "narration": "Hum one long breath with me."
+   "narration": "Try one long humming breath with me."
   },
   {
    "heading": "In through the nose, then hum",
    "body": "Lips closed, a soft hum",
-   "narration": "Breathe in through the nose. Now hum, all the way out.",
+   "narration": "Breathe in through the nose. Now breathe out slowly, lips closed.",
    "breath": [
     {
      "at": "Breathe in through the nose",
@@ -20,7 +20,7 @@
      "seconds": 3.5
     },
     {
-     "at": "Now hum all the way out",
+     "at": "Now breathe out slowly lips closed",
      "action": "hum",
      "seconds": 6.5
     }
@@ -29,7 +29,7 @@
   {
    "heading": "Stress read lowest while they hummed",
    "body": "23 people: lower than in exercise, emotional stress or sleep",
-   "narration": "Once more. In. And hum.",
+   "narration": "Once more. In. And slowly out.",
    "breath": [
     {
      "at": "In",
@@ -37,7 +37,7 @@
      "seconds": 3.5
     },
     {
-     "at": "And hum",
+     "at": "And slowly out",
      "action": "hum",
      "seconds": 6.5
     }
