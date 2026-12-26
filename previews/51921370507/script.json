@@ -1,0 +1,84 @@
+{
+  "practice": "Bhramari, the humming bee breath",
+  "format": "breathe",
+  "caption_hook": "One long humming breath. Try it with me.",
+  "caption": "One long humming breath. Try it with me.\n\nThis is Bhramari, the bee breath: breathe in through the nose, then breathe out slowly with your lips closed, humming like a bee. In a 2023 study of 23 people, a stress index read from the heartbeat was lowest while they hummed, lower than during exercise, emotional stress or sleep. It is a small study and it measured the moment of humming, not lasting change.\n\nHum gently. Stop if you feel dizzy.\n\nStudy: Trivedi G, ..., Shah S. Humming (Simple Bhramari Pranayama) as a Stress Buster. Cureus, 2023.\nThis is general wellbeing information, not medical advice.\n\n#peace #wisdom #happiness",
+  "scenes": [
+    {
+      "heading": "Hum one long breath with me",
+      "body": "Bhramari, the bee breath",
+      "narration": "Try one long humming breath with me."
+    },
+    {
+      "heading": "In through the nose, then hum",
+      "body": "Lips closed, a soft hum",
+      "narration": "Breathe in through the nose. Now breathe out slowly, lips closed.",
+      "breath": [
+        {
+          "at": "Breathe in through the nose",
+          "action": "in",
+          "seconds": 3.5
+        },
+        {
+          "at": "Now breathe out slowly lips closed",
+          "action": "hum",
+          "seconds": 6.5
+        }
+      ]
+    },
+    {
+      "heading": "Stress read lowest while they hummed",
+      "body": "23 people: lower than in exercise, emotional stress or sleep",
+      "narration": "Once more. In. And slowly out.",
+      "breath": [
+        {
+          "at": "In",
+          "action": "in",
+          "seconds": 3.5
+        },
+        {
+          "at": "And slowly out",
+          "action": "hum",
+          "seconds": 6.5
+        }
+      ]
+    },
+    {
+      "heading": "The third one is yours",
+      "body": "Small study, 2023. Stop if you feel dizzy.",
+      "narration": "That's Bhramari, the bee breath. The third one is yours."
+    }
+  ],
+  "kind": "practice",
+  "topic": "Bhramari, the humming bee breath",
+  "term": "Bhramari, the humming bee breath",
+  "brand": "Perpetual Happiness",
+  "source_line": "Study: Trivedi G, ..., Shah S. Humming (Simple Bhramari Pranayama) as a Stress Buster. Cureus, 2023.",
+  "study_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10182780/",
+  "breath_timeline": [
+    {
+      "start": 3.65,
+      "end": 7.15,
+      "action": "in",
+      "seconds": 3.5
+    },
+    {
+      "start": 7.15,
+      "end": 13.65,
+      "action": "hum",
+      "seconds": 6.5
+    },
+    {
+      "start": 14.78,
+      "end": 18.28,
+      "action": "in",
+      "seconds": 3.5
+    },
+    {
+      "start": 18.28,
+      "end": 24.78,
+      "action": "hum",
+      "seconds": 6.5
+    }
+  ]
+}
