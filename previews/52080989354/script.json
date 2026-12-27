@@ -1,0 +1,75 @@
+{
+  "practice": "Counting blessings",
+  "format": "short",
+  "caption_hook": "Before you scroll on, name one thing you're grateful for this week.",
+  "caption": "Before you scroll on, name one thing you're grateful for this week.\n\nSantosh, contentment, begins with noticing what is already here. In a 2003 study, 192 students wrote once a week, for nine weeks, about things they were grateful for, daily hassles or ordinary events. Those who listed up to five things they were grateful for rated their lives more favourably. Daily mood did not differ clearly between the groups.\n\nStudy: Emmons RA, McCullough ME. Counting blessings versus burdens. Journal of Personality and Social Psychology, 2003, 84(2), 377-389.\nThis is general wellbeing information, not medical advice.\n\n#peace #wisdom #happiness",
+  "scenes": [
+    {
+      "heading": "Before you scroll on",
+      "body": "Name one thing you're grateful for this week",
+      "narration": "Before you scroll on, name one thing you're grateful for from this week.",
+      "breath": [
+        {
+          "at": "Before you scroll on",
+          "action": "pause",
+          "seconds": 5
+        }
+      ]
+    },
+    {
+      "heading": "Just one. Small is fine",
+      "body": "Take your time",
+      "narration": "Just one. Small is fine.",
+      "breath": [
+        {
+          "at": "Small is fine",
+          "action": "pause",
+          "seconds": 7
+        }
+      ]
+    },
+    {
+      "heading": "Now another, if one comes",
+      "body": "Up to five",
+      "narration": "Now another, if one comes. Up to five.",
+      "breath": [
+        {
+          "at": "Now another if one comes",
+          "action": "pause",
+          "seconds": 7
+        }
+      ]
+    },
+    {
+      "heading": "Once a week, write them down",
+      "body": "Students who did this weekly rated their lives more favourably (192 people, 2003)",
+      "narration": "Santosh, contentment, can start this small. Write them down once a week."
+    }
+  ],
+  "kind": "practice",
+  "topic": "Counting blessings",
+  "term": "Counting blessings",
+  "brand": "Perpetual Happiness",
+  "source_line": "Study: Emmons RA, McCullough ME. Counting blessings versus burdens. Journal of Personality and Social Psychology, 2003, 84(2), 377-389.",
+  "study_url": "https://greatergood.berkeley.edu/pdfs/GratitudePDFs/6Emmons-BlessingsBurdens.pdf",
+  "breath_timeline": [
+    {
+      "start": 0.35,
+      "end": 5.35,
+      "action": "pause",
+      "seconds": 5.0
+    },
+    {
+      "start": 7.6,
+      "end": 14.6,
+      "action": "pause",
+      "seconds": 7.0
+    },
+    {
+      "start": 14.6,
+      "end": 21.6,
+      "action": "pause",
+      "seconds": 7.0
+    }
+  ]
+}
