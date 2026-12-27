@@ -1,13 +1,13 @@
 {
  "practice": "Counting blessings",
  "format": "short",
- "caption_hook": "Before you scroll on, name one good thing from today.",
+ "caption_hook": "Before you scroll on, name one thing you're grateful for this week.",
  "caption": "Santosh, contentment, begins with noticing what is already here. In a 2003 study, 192 students wrote once a week, for nine weeks, about things they were grateful for, daily hassles or ordinary events. Those who listed up to five things they were grateful for rated their lives more favourably. Daily mood did not differ clearly between the groups.",
  "scenes": [
   {
    "heading": "Before you scroll on",
-   "body": "Name one good thing from today",
-   "narration": "Before you scroll on, name one good thing from today.",
+   "body": "Name one thing you're grateful for this week",
+   "narration": "Before you scroll on, name one thing you're grateful for from this week.",
    "breath": [
     {
      "at": "Before you scroll on",
@@ -29,21 +29,21 @@
    ]
   },
   {
-   "heading": "Who helped it happen?",
-   "body": "Someone, or something",
-   "narration": "Now, who helped make it happen?",
+   "heading": "Now another, if one comes",
+   "body": "Up to five",
+   "narration": "Now another, if one comes. Up to five.",
    "breath": [
     {
-     "at": "Now who helped make it happen",
+     "at": "Now another if one comes",
      "action": "pause",
      "seconds": 7
     }
    ]
   },
   {
-   "heading": "Write one down tonight",
+   "heading": "Once a week, write them down",
    "body": "Students who did this weekly rated their lives more favourably (192 people, 2003)",
-   "narration": "Santosh, contentment, can start this small. Write one down tonight."
+   "narration": "Santosh, contentment, can start this small. Write them down once a week."
   }
  ]
 }
