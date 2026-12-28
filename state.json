@@ -8,21 +8,18 @@
       "topic": "Cyclic sighing",
       "term": "Cyclic sighing",
       "media_id": "17960962197324419"
-    }
-  ],
-  "pending": {
-    "container": "18102704933181494",
-    "record": {
+    },
+    {
       "video_sha256": "21d32c88140cc4606f1d13a1e3bd29776626cca4aa3cb2090b902c15d4a59c2b",
       "date": "2026-12-28",
       "kind": "practice",
       "practice": "Slow breathing in the evening",
       "topic": "Slow breathing in the evening",
-      "term": "Slow breathing in the evening"
-    },
-    "cloud_id": "perpetual-happiness/2026-12-28-1798473777",
-    "cover_id": "perpetual-happiness/2026-12-28-1798473777-cover"
-  },
+      "term": "Slow breathing in the evening",
+      "media_id": "18517336510103780"
+    }
+  ],
+  "pending": null,
   "youtube": [],
   "youtube_pending": null
 }
