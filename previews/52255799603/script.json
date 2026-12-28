@@ -1,0 +1,62 @@
+{
+  "practice": "Speaking sweetly on Makar Sankranti",
+  "format": "short",
+  "caption_hook": "Tilgul ghya ani god god bola: try the second half.",
+  "caption": "Tilgul ghya ani god god bola: try the second half.\n\n\"Tilgul ghya ani god god bola\", people say in Maharashtra on Makar Sankranti: take this sweet and speak kindly. In five studies, people who paid a compliment underestimated how good it would make the other person feel. So today, tell one person something you truly admire in them.\n\nStudy: Boothby EJ, Bohns VK. Why a Simple Act of Kindness Is Not as Simple as It Seems: Underestimating the Positive Impact of Our Compliments on Others. Personality and Social Psychology Bulletin, 2020.\nThis is general wellbeing information, not medical advice.\n\n#peace #wisdom #happiness",
+  "scenes": [
+    {
+      "heading": "Tilgul ghya ani god god bola",
+      "body": "Take this sweet, and speak kindly",
+      "narration": "Tilgul ghya ani god god bola. Take this sweet, and speak kindly."
+    },
+    {
+      "heading": "Today, try the second half",
+      "body": "Think of one person",
+      "narration": "We remember the sweet. Today, try the second half. Think of one person.",
+      "breath": [
+        {
+          "at": "Think of one person",
+          "action": "pause",
+          "seconds": 5
+        }
+      ]
+    },
+    {
+      "heading": "What do you admire in them?",
+      "body": "Tell them today, in one sentence",
+      "narration": "What do you truly admire in them? Tell them today, in one sentence.",
+      "breath": [
+        {
+          "at": "Tell them today in one sentence",
+          "action": "pause",
+          "seconds": 5
+        }
+      ]
+    },
+    {
+      "heading": "It lands better than you expect",
+      "body": "Studies: people underestimate how good a compliment feels to hear",
+      "narration": "Studies found it feels better to hear than we expect."
+    }
+  ],
+  "kind": "practice",
+  "topic": "Speaking sweetly on Makar Sankranti",
+  "term": "Speaking sweetly on Makar Sankranti",
+  "brand": "Perpetual Happiness",
+  "source_line": "Study: Boothby EJ, Bohns VK. Why a Simple Act of Kindness Is Not as Simple as It Seems: Underestimating the Positive Impact of Our Compliments on Others. Personality and Social Psychology Bulletin, 2020.",
+  "study_url": "https://ecommons.cornell.edu/entities/publication/0698c45d-1d7b-474b-87d5-ed8c784e6172",
+  "breath_timeline": [
+    {
+      "start": 12.76,
+      "end": 17.76,
+      "action": "pause",
+      "seconds": 5.0
+    },
+    {
+      "start": 20.5,
+      "end": 25.5,
+      "action": "pause",
+      "seconds": 5.0
+    }
+  ]
+}
