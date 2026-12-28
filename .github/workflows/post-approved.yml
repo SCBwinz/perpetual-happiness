@@ -1,0 +1,68 @@
+name: Post the approved Reels
+
+# Posts the Reels in approved.json, which Sumit watched and okayed, each once and only on its own day, from its time.
+# GitHub can start timed runs hours late, so it looks every hour in the evening, and a run started by hand can wait.
+on:
+  schedule:
+    - cron: '37 14-17 28-30 12 *'   # 8:07, 9:07, 10:07 and 11:07 PM in India
+  workflow_dispatch:
+    inputs:
+      wait:
+        description: Wait for today's Reel time, when it is less than 5.5 hours away
+        type: boolean
+        default: false
+
+concurrency:
+  group: perpetual-happiness-reel
+  cancel-in-progress: false
+
+jobs:
+  look:
+    if: ${{ vars.ENABLE_PUBLISH == 'true' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 345
+    permissions:
+      contents: read
+      actions: read
+    outputs:
+      run_id: ${{ steps.due.outputs.run_id }}
+      ok: ${{ steps.check.outputs.ok }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+      - name: Wait for its time
+        if: ${{ inputs.wait }}
+        run: |
+          python3 approved.py wait
+          git pull -q --ff-only
+      - name: Which one is due
+        id: due
+        run: python3 approved.py
+      - uses: actions/download-artifact@v4
+        if: ${{ steps.due.outputs.run_id != '' }}
+        with:
+          name: reel
+          path: output
+          run-id: ${{ steps.due.outputs.run_id }}
+          github-token: ${{ github.token }}
+      - name: Check it is the approved video and not on Instagram yet
+        id: check
+        if: ${{ steps.due.outputs.run_id != '' }}
+        env:
+          RUN_ID: ${{ steps.due.outputs.run_id }}
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+          IG_USER_ID: ${{ secrets.IG_USER_ID }}
+          IG_API_VERSION: ${{ vars.IG_API_VERSION || 'v27.0' }}
+        run: python3 approved.py check
+
+  publish:
+    needs: look
+    if: ${{ needs.look.outputs.ok == 'true' && needs.look.outputs.run_id != '' }}
+    uses: ./.github/workflows/publish-steps.yml
+    with:
+      run_id: ${{ needs.look.outputs.run_id }}
+    secrets: inherit
+    permissions:
+      contents: write
+      actions: read
