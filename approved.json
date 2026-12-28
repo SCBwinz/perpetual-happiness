@@ -1,11 +1,35 @@
 {
- "note": "Reels Sumit watched and okayed on 28 Dec 2026 ('Good, okay to post'). Each posts once, on its own day only, not before its time (India time).",
+ "note": "Reels Sumit watched and okayed on 28 Dec 2026 ('Good, okay to post'). Each posts once, on its own day only, not before its time (India time). video_sha256 is the Make Reel file as saved by GitHub; picture_md5 and sound_md5 are of the streams Sumit watched.",
  "reels": [
-  {"run_id": "51754732902", "story": "Can't sleep? Breathe with this circle", "hook": "Can't sleep? Breathe with this circle.",
-   "video_sha256": "070935ad318743dfeabf22238738736030bfb6dfa582111e3c209e7c9733456f", "from": "2026-12-28T21:30", "day": "2026-12-28"},
-  {"run_id": "51921370507", "story": "One long humming breath: Bhramari", "hook": "One long humming breath. Try it with me.",
-   "video_sha256": "6198c988ec1a60518d71993a84145b94d9b2aedd747086eb2159fd1b3b946557", "from": "2026-12-29T20:00", "day": "2026-12-29"},
-  {"run_id": "52080989354", "story": "Before you scroll on, name one thing you're grateful for", "hook": "Before you scroll on, name one thing you're grateful for this week.",
-   "video_sha256": "1dcd4b02fdfd6a2bcc76e5b04cf7bf19ec31842a1916e65bd30006accf34ea56", "from": "2026-12-30T20:00", "day": "2026-12-30"}
+  {
+   "run_id": "51754732902",
+   "story": "Can't sleep? Breathe with this circle",
+   "hook": "Can't sleep? Breathe with this circle.",
+   "video_sha256": "21d32c88140cc4606f1d13a1e3bd29776626cca4aa3cb2090b902c15d4a59c2b",
+   "from": "2026-12-28T21:30",
+   "day": "2026-12-28",
+   "picture_md5": "cf459a94cc35085a8a04f5fc563bf614",
+   "sound_md5": "9238b6ae6d19769bc66fa242574bb330"
+  },
+  {
+   "run_id": "51921370507",
+   "story": "One long humming breath: Bhramari",
+   "hook": "One long humming breath. Try it with me.",
+   "video_sha256": "d04ddc6717c4b4387bfa44a4427b24a76dacc6f4710754b75b91112e66928caf",
+   "from": "2026-12-29T20:00",
+   "day": "2026-12-29",
+   "picture_md5": "bcf73e580adeb55fa23b0378c0d89d1b",
+   "sound_md5": "fc596a08acd5ea1a0ef0ae89cc52c1b7"
+  },
+  {
+   "run_id": "52080989354",
+   "story": "Before you scroll on, name one thing you're grateful for",
+   "hook": "Before you scroll on, name one thing you're grateful for this week.",
+   "video_sha256": "dfd41af9fce7b4d4c836a216e508cbf21857d642e2e540d3f1561b7411e482fa",
+   "from": "2026-12-30T20:00",
+   "day": "2026-12-30",
+   "picture_md5": "18974504d711861b5c6384409423d9af",
+   "sound_md5": "f2fa68a59d09848209bda892cf9c0ca3"
+  }
  ]
 }

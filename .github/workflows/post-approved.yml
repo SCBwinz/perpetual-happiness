@@ -46,6 +46,9 @@ jobs:
           path: output
           run-id: ${{ steps.due.outputs.run_id }}
           github-token: ${{ github.token }}
+      - name: Install ffmpeg
+        if: ${{ steps.due.outputs.run_id != '' }}
+        run: command -v ffmpeg || (sudo apt-get update -o Acquire::Retries=3 >/dev/null && sudo apt-get install -y ffmpeg >/dev/null)
       - name: Check it is the approved video and not on Instagram yet
         id: check
         if: ${{ steps.due.outputs.run_id != '' }}

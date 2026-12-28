@@ -71,8 +71,12 @@ def recent_captions():
 def check(run_id):
     reels, _ = load()
     r = next(x for x in reels if x['run_id'] == run_id)
-    sha = hashlib.sha256(Path('output/reel.mp4').read_bytes()).hexdigest()
-    if sha != r['video_sha256']:
+    # Compare the picture and sound themselves: a copy of the file can differ only in its wrapper.
+    import subprocess
+    def md5(stream):
+        out = subprocess.check_output(['ffmpeg', '-loglevel', 'error', '-i', 'output/reel.mp4', '-map', stream, '-c', 'copy', '-f', 'md5', '-'], text=True)
+        return out.strip().split('=')[-1]
+    if (md5('0:v'), md5('0:a')) != (r['picture_md5'], r['sound_md5']):
         raise SystemExit('::error::The downloaded video is not the one that was approved; nothing was posted.')
     # Posted by hand already? Look at the newest posts on the account.
     for caption, when in recent_captions():
