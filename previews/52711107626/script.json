@@ -1,0 +1,49 @@
+{
+  "practice": "Sankalpa for the New Year",
+  "format": "short",
+  "caption_hook": "New Year resolution? Say what you'll start, not what you'll stop.",
+  "caption": "New Year resolution? Say what you'll start, not what you'll stop.\n\nIn yoga, a heartfelt resolve is called a sankalpa, and teachers ask you to say it in positive words. A 2020 study followed 1,066 people for a year. Of those who set out to start something, 58.9% said they had succeeded, against 47.1% of those who set out to stop something. They chose their own goals and rated themselves, so it's a link and not proof. What will you start?\n\nStudy: Oscarsson M, Carlbring P, Andersson G, Rozental A. A large-scale experiment on New Year's resolutions: Approach-oriented goals are more successful than avoidance-oriented goals. PLoS ONE, 2020, 15(12), e0234097.\nThis is general wellbeing information, not medical advice.\n\n#peace #wisdom #happiness",
+  "scenes": [
+    {
+      "heading": "\"I'll stop scrolling at night\"",
+      "body": "Why do resolutions like this fade?",
+      "narration": "Is your New Year resolution about stopping something? Try turning it around."
+    },
+    {
+      "heading": "\"I'll read two pages at night\"",
+      "body": "Say what you'll start instead",
+      "narration": "Not, I'll stop scrolling at night. Instead, I'll read two pages at night."
+    },
+    {
+      "heading": "Now say yours",
+      "body": "One short sentence, out loud",
+      "narration": "Now say yours, in one short sentence.",
+      "breath": [
+        {
+          "after": "in one short sentence",
+          "action": "pause",
+          "seconds": 6
+        }
+      ]
+    },
+    {
+      "heading": "Starting beat stopping",
+      "body": "1,066 people, followed for a year, by their own ratings",
+      "narration": "In a year-long study, people who set out to start something succeeded more often than people who set out to stop. In yoga, that kind of resolve is a sankalpa."
+    }
+  ],
+  "kind": "practice",
+  "topic": "Sankalpa for the New Year",
+  "term": "Sankalpa for the New Year",
+  "brand": "Perpetual Happiness",
+  "source_line": "Study: Oscarsson M, Carlbring P, Andersson G, Rozental A. A large-scale experiment on New Year's resolutions: Approach-oriented goals are more successful than avoidance-oriented goals. PLoS ONE, 2020, 15(12), e0234097.",
+  "study_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7725288",
+  "breath_timeline": [
+    {
+      "start": 16.34,
+      "end": 22.34,
+      "action": "pause",
+      "seconds": 6.0
+    }
+  ]
+}
