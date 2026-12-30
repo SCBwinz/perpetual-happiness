@@ -12,7 +12,7 @@ permissions: {}
 jobs:
   check:
     # Only people with write access can start a manual run. (AI Lingo also checked the repo owner, which never matches in an organization.)
-    if: github.ref_name == github.event.repository.default_branch || github.ref_name == 'blueprint'
+    if: github.ref_name == github.event.repository.default_branch
     runs-on: ubuntu-latest
     timeout-minutes: 2
     steps:
