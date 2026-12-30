@@ -28,7 +28,19 @@
       "media_id": "18144167164727266"
     }
   ],
-  "pending": null,
+  "pending": {
+    "container": "18103190567181494",
+    "record": {
+      "video_sha256": "dfd41af9fce7b4d4c836a216e508cbf21857d642e2e540d3f1561b7411e482fa",
+      "date": "2026-12-30",
+      "kind": "practice",
+      "practice": "Counting blessings",
+      "topic": "Counting blessings",
+      "term": "Counting blessings"
+    },
+    "cloud_id": "perpetual-happiness/2026-12-30-1798641436",
+    "cover_id": "perpetual-happiness/2026-12-30-1798641436-cover"
+  },
   "youtube": [],
   "youtube_pending": null
 }
