@@ -1,5 +1,5 @@
 {
- "note": "Reels Sumit watched and okayed on 28 Dec 2026 ('Good, okay to post'). Each posts once, on its own day only, not before its time (India time). video_sha256 is the Make Reel file as saved by GitHub; picture_md5 and sound_md5 are of the streams Sumit watched.",
+ "note": "Reels Sumit watched and okayed on 28 Dec 2026 ('Good, okay to post'). Each posts once, on its own day only, not before its time (India time). video_sha256 is the Make Reel file as saved by GitHub; picture_md5 and sound_md5 are of the streams Sumit watched. New Year sankalpa okayed by Sumit on 30 Dec ('Yes, post all six') for 1 Jan 2027 from about 10 AM.",
  "reels": [
   {
    "run_id": "51754732902",
@@ -30,6 +30,16 @@
    "day": "2026-12-30",
    "picture_md5": "18974504d711861b5c6384409423d9af",
    "sound_md5": "f2fa68a59d09848209bda892cf9c0ca3"
+  },
+  {
+   "run_id": "52711107626",
+   "story": "Sankalpa for the New Year",
+   "hook": "New Year resolution? Say what you'll start, not what you'll stop.",
+   "video_sha256": "7d5c4e8f7369b9f8a40a0ce2e79f2f59bd45743812c5a99c9bf435f8b73ec87b",
+   "picture_md5": "9c8480b74f81f5ee0c0eae76a8ea3a2c",
+   "sound_md5": "2dfca4091260b5b6a0b20a222f7706e5",
+   "from": "2027-01-01T10:00",
+   "day": "2027-01-01"
   }
  ]
 }
