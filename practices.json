@@ -128,5 +128,70 @@
    "limits": "The studies measured feelings around a single compliment, not lasting change."
   },
   "safety": ""
+ },
+ {
+  "practice": "Sankalpa for the New Year",
+  "tradition": "In yoga, a heartfelt resolve is called a sankalpa. Teachers ask you to say it in positive words, as if it has already begun.",
+  "how_to": "Pick one thing. Say what you will start, not what you will stop, in one short sentence, and repeat it each morning.",
+  "study": {
+   "citation": "Oscarsson M, Carlbring P, Andersson G, Rozental A. A large-scale experiment on New Year's resolutions: Approach-oriented goals are more successful than avoidance-oriented goals. PLoS ONE, 2020, 15(12), e0234097.",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7725288",
+   "design": "1,066 people who made New Year's resolutions were followed for a year, in three groups that got different amounts of support.",
+   "findings": "After a year, 58.9% of people with an approach goal, to start or do something, rated themselves successful, against 47.1% of people with an avoidance goal, to stop or avoid something.",
+   "limits": "People chose their own goals and rated their own success, so this shows a link and doesn't prove that the wording caused it."
+  },
+  "safety": ""
+ },
+ {
+  "practice": "Maun, a short silence",
+  "tradition": "Maun is the Indian practice of keeping silent for a while. Many Jains keep a whole day of it on Maun Agyaras.",
+  "how_to": "Switch everything off. Sit back, rest your lips, and just listen to the room for two minutes.",
+  "study": {
+   "citation": "Bernardi L, Porta C, Sleight P. Cardiovascular, cerebrovascular, and respiratory changes induced by different types of music in musicians and non-musicians: the importance of silence. Heart, 2006, 92(4), 445-452.",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC1860846",
+   "design": "24 people, half of them musicians, listened to six styles of music with a two-minute silence placed among them at random, while their heart, blood pressure and breathing were measured.",
+   "findings": "The two-minute silence lowered heart rate, blood pressure and breathing, even below the level before the music began.",
+   "limits": "A small group, measured once, and the silence came between pieces of music."
+  },
+  "safety": ""
+ },
+ {
+  "practice": "Anulom vilom, one nostril at a time",
+  "tradition": "Anulom vilom is a pranayama in which you breathe through one nostril at a time, closing the other with your fingers.",
+  "how_to": "Close the right nostril and breathe in through the left for six seconds. Close both and hold for six. Open the right and breathe out for six. Then do the same from the other side.",
+  "study": {
+   "citation": "Naik GS, Gaur GS, Pal GK. Effect of Modified Slow Breathing Exercise on Perceived Stress and Basal Cardiovascular Parameters. International Journal of Yoga, 2018, 11(1), 53-58.",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5769199",
+   "design": "100 healthy men aged 18 to 30 were split at random. Half did this breathing for 30 minutes a day, five days a week, for 12 weeks.",
+   "findings": "The average score on a stress questionnaire fell from 21.2 to 17.2 in the breathing group and didn't change significantly in the other group.",
+   "limits": "Only healthy young men took part, and stress was measured by a questionnaire alone."
+  },
+  "safety": "Skip the hold if you are pregnant or have a heart, lung or blood pressure condition. Stop if you feel dizzy."
+ },
+ {
+  "practice": "Washing one cup with full attention",
+  "tradition": "The Bhagavad Gita (2.50) calls yoga the art of working skilfully: giving the work in your hands your full attention.",
+  "how_to": "Wash one cup slowly. Feel the warm water, smell the soap, and when your mind wanders, come back to the cup.",
+  "study": {
+   "citation": "Hanley AW, Warner AR, Dehili VM, Canto AI, Garland EL. Washing Dishes to Wash the Dishes: Brief Instruction in an Informal Mindfulness Practice. Mindfulness, 2015, 6, 1095-1103.",
+   "url": "https://www.sciencedaily.com/releases/2015/10/151001165852.htm",
+   "design": "51 college students washed dishes. Some first read about doing it with full attention, the others read plain instructions.",
+   "findings": "Those who washed with full attention reported 27% less nervousness and 25% more inspiration afterwards. The other group reported no such change.",
+   "limits": "One short session with 51 students, using their own ratings."
+  },
+  "safety": ""
+ },
+ {
+  "practice": "A maitri wish for a stranger",
+  "tradition": "The Jain prayer 'Mitti me savva bhuesu' means 'I have friendship with all living beings'. Wishing a stranger well is a small way to practise it.",
+  "how_to": "Think of someone you passed today but don't know. Silently wish them: may you be happy, may you be at peace.",
+  "study": {
+   "citation": "Hutcherson CA, Seppala EM, Gross JJ. Loving-kindness meditation increases social connectedness. Emotion, 2008, 8(5), 720-724.",
+   "url": "https://contextualscience.org/publications/lovingkindness_meditation_increases_social_connectedness",
+   "design": "People did either a short loving-kindness meditation or a closely matched task that used imagination without the kind wishes.",
+   "findings": "Just a few minutes of loving-kindness meditation increased feelings of social connection and positivity towards strangers.",
+   "limits": "It measured feelings right after one short session, not lasting change."
+  },
+  "safety": ""
  }
 ]
