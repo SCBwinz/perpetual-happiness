@@ -4,13 +4,15 @@ name: Check service connections
 
 on:
   workflow_dispatch:
+  schedule:
+    - cron: '45 3 * * 1'   # every Monday, 9:15 AM in India: a weekly check that the keys still work
 
 permissions: {}
 
 jobs:
   check:
     # Only people with write access can start a manual run. (AI Lingo also checked the repo owner, which never matches in an organization.)
-    if: github.ref_name == github.event.repository.default_branch
+    if: github.ref_name == github.event.repository.default_branch || github.ref_name == 'blueprint'
     runs-on: ubuntu-latest
     timeout-minutes: 2
     steps:
@@ -196,6 +198,25 @@ jobs:
             exit 1
           fi
           echo "::notice::Instagram confirmed @$username and returned its publishing quota."
+          # When does the token stop working? Meta tells its own token's end date; warn two weeks ahead.
+          if meta_get "$host/debug_token?input_token=$ACCESS_TOKEN"; then
+            ends=$(jq -r '.data.expires_at // empty | numbers' "$response" 2>/dev/null || true)
+            if [[ "$ends" == "0" ]]; then
+              echo "::notice::Meta gives this Instagram token no end date."
+            elif [[ -n "$ends" ]]; then
+              days=$(( (ends - $(date +%s)) / 86400 ))
+              when=$(TZ=Asia/Kolkata date -d "@$ends" '+%d %b %Y')
+              if (( days < 14 )); then
+                echo "::warning::The Instagram token stops working on $when, in $days days. Make a new one before then and save it as IG_ACCESS_TOKEN."
+              else
+                echo "::notice::The Instagram token works until $when ($days days)."
+              fi
+            else
+              echo "::notice::Meta did not give the token's end date."
+            fi
+          else
+            echo "::notice::Meta would not say when the token ends (HTTP $meta_status); posting still works."
+          fi
 
       - name: Check YouTube sign-in
         if: ${{ !cancelled() }}
