@@ -5,7 +5,11 @@
   python3 approved.py check    after the video is downloaded: is it the approved one, and is it not on Instagram yet?
 
 A Reel posts only on its own day (India time), from its time onward; one already in state.json, or any
-other Reel posted that day, or an unfinished earlier post, means nothing is due."""
+other Reel posted that day, or an unfinished earlier post, means nothing is due.
+
+Spare Reels: an entry with "spare": true (and no "day") is a Reel Sumit okayed to keep for a gap. It goes up only
+on a day listed in "spare_slots" ({"day": "2027-01-06", "from": "20:00"}) when no dated Reel is due that day,
+oldest first, and never after its own "last_day". Both lists start empty: each spare and each slot needs his yes."""
 import datetime as dt, hashlib, json, os, sys, time, urllib.request
 from pathlib import Path
 from zoneinfo import ZoneInfo
@@ -14,7 +18,9 @@ IST = ZoneInfo('Asia/Kolkata')
 
 
 def now():
-    return dt.datetime.now(IST)
+    # FAKE_NOW (India time, e.g. 2027-01-05T20:10) is only for tests; the workflow never sets it.
+    fake = os.getenv('FAKE_NOW', '').strip()
+    return dt.datetime.fromisoformat(fake).replace(tzinfo=IST) if fake else dt.datetime.now(IST)
 
 
 def output(**kv):
@@ -24,6 +30,19 @@ def output(**kv):
 
 def load():
     return json.loads(Path('approved.json').read_text())['reels'], json.loads(Path('state.json').read_text())
+
+
+def slots():
+    """Days and times on which a spare Reel may go up, when nothing dated is due. Sumit says which; empty by default."""
+    return json.loads(Path('approved.json').read_text()).get('spare_slots', [])
+
+
+def spare_for(reels, done, today):
+    """The first approved spare not yet posted that is still fresh enough for today."""
+    for r in reels:
+        if r.get('spare') and r['video_sha256'] not in done and today <= r.get('last_day', today):
+            return r
+    return None
 
 
 def due():
@@ -36,12 +55,25 @@ def due():
     if any(p.get('date') == today for p in state['published']):
         print('A Reel was already posted today.'); return None
     for r in reels:
-        if r['video_sha256'] in done: continue
+        if r.get('spare') or r['video_sha256'] in done: continue
         if r['day'] != today: continue
         start = dt.datetime.fromisoformat(r['from']).replace(tzinfo=IST)
         if now() >= start:
             return r
         print(f"Next: {r['story']} at {r['from']} India time."); return None
+    # Nothing dated today: a spare goes up only in a slot Sumit set for today, from its time.
+    slot = next((x for x in slots() if x.get('day') == today), None)
+    if slot:
+        r = spare_for(reels, done, today)
+        start = dt.datetime.fromisoformat(f"{today}T{slot.get('from', '20:00')}").replace(tzinfo=IST)
+        if r and now() >= start:
+            print(f"Spare slot today: {r['story']}.")
+            return r
+        if not r:
+            print('::warning::Today has a spare slot but no approved spare is left.')
+        else:
+            print(f"Spare slot today from {slot.get('from', '20:00')} India time.")
+        return None
     print('Nothing approved is due today.'); return None
 
 
@@ -49,8 +81,11 @@ def wait():
     reels, state = load()
     done = {p.get('video_sha256') for p in state['published']}
     today = now().date().isoformat()
-    for r in reels:
-        if r['video_sha256'] in done or r['day'] != today: continue
+    dated = [r for r in reels if not r.get('spare') and r['video_sha256'] not in done and r['day'] == today]
+    slot = next((x for x in slots() if x.get('day') == today), None)
+    if not dated and slot and spare_for(reels, done, today):
+        dated = [{'story': 'a spare Reel', 'from': f"{today}T{slot.get('from', '20:00')}"}]
+    for r in dated:
         start = dt.datetime.fromisoformat(r['from']).replace(tzinfo=IST)
         left = (start - now()).total_seconds()
         if 0 < left < 5.5 * 3600:
