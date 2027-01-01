@@ -35,21 +35,18 @@
       "topic": "Counting blessings",
       "term": "Counting blessings",
       "media_id": "18123840485088205"
-    }
-  ],
-  "pending": {
-    "container": "18103717808181494",
-    "record": {
+    },
+    {
       "video_sha256": "7d5c4e8f7369b9f8a40a0ce2e79f2f59bd45743812c5a99c9bf435f8b73ec87b",
       "date": "2027-01-01",
       "kind": "practice",
       "practice": "Sankalpa for the New Year",
       "topic": "Sankalpa for the New Year",
-      "term": "Sankalpa for the New Year"
-    },
-    "cloud_id": "perpetual-happiness/2027-01-01-1798791769",
-    "cover_id": "perpetual-happiness/2027-01-01-1798791769-cover"
-  },
+      "term": "Sankalpa for the New Year",
+      "media_id": "18122324135518130"
+    }
+  ],
+  "pending": null,
   "youtube": [],
   "youtube_pending": null
 }
